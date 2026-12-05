@@ -34,7 +34,7 @@ function NotFoundComponent() {
   return <ErrorState code="404" />;
 }
 
-function GlobalErrorComponent({ error }: { error: Error }) {
+function GlobalErrorComponent({ error }: { error: unknown }) {
   if (typeof window !== "undefined") {
     console.error("[root error]", error);
   }
