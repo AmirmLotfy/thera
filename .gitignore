@@ -13,3 +13,6 @@ firebase-debug.log
 firebase-debug.*.log
 functions/node_modules/
 functions/lib/
+
+# Local data-migration backups (contain user data)
+scripts/backups/

@@ -31,8 +31,15 @@ export function useFirestoreLive<T>({
   const [error, setError] = React.useState<Error | null>(null);
   const key = JSON.stringify(queryKey);
   const pathKey = pathSegments.join("/");
+  // Callers often pass a fresh array literal as `fallback`; keep it out of the
+  // effect deps or every render would tear down and re-open the listener.
+  const fallbackRef = React.useRef(fallback);
+  fallbackRef.current = fallback;
+  const mapRef = React.useRef(mapDoc);
+  mapRef.current = mapDoc;
 
   React.useEffect(() => {
+    const fallback = fallbackRef.current;
     if (!enabled) {
       setData(fallback);
       setLoading(false);
@@ -49,7 +56,7 @@ export function useFirestoreLive<T>({
     const unsub = onSnapshot(
       q,
       (snap) => {
-        setData(snap.docs.map((d) => mapDoc(d.id, d.data())));
+        setData(snap.docs.map((d) => mapRef.current(d.id, d.data())));
         setLoading(false);
         setError(null);
       },
@@ -61,7 +68,7 @@ export function useFirestoreLive<T>({
     );
     return () => unsub();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [key, pathKey, enabled, fallback]);
+  }, [key, pathKey, enabled]);
 
   return { data, loading, error };
 }

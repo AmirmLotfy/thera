@@ -23,10 +23,14 @@ type Payment = {
   bookingId?: string;
   uid?: string;
   therapistId?: string;
-  provider?: "polar" | "instapay" | "manual";
+  provider?: "polar" | "instapay" | "manual" | "sandbox" | "mock";
   amount?: number;
   currency?: string;
-  status?: "pending" | "paid" | "failed" | "refunded";
+  status?: "pending" | "paid" | "failed" | "refunded" | "refund_pending";
+  sandbox?: boolean;
+  brand?: string | null;
+  last4?: string | null;
+  receiptNumber?: string;
   createdAt?: unknown;
 };
 
@@ -88,15 +92,34 @@ function useVerify() {
   });
 }
 
+function useRefund() {
+  const { user } = useAuth();
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: async (paymentId: string) => {
+      if (!user) throw new Error("Not authenticated");
+      const idToken = await user.getIdToken();
+      const res = await fetch("/api/admin/payments/refund", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Authorization: `Bearer ${idToken}` },
+        body: JSON.stringify({ paymentId }),
+      });
+      if (!res.ok) throw new Error(await res.text());
+    },
+    onSuccess: () => qc.invalidateQueries({ queryKey: ["admin", "payments"] }),
+  });
+}
+
 function PaymentsPage() {
   const { locale } = useI18n();
   const [tab, setTab] = React.useState<"all" | "proofs">("all");
   const { data = [] } = usePayments();
   const { data: proofs = [], isLoading: loadingProofs } = useProofs();
   const verify = useVerify();
+  const refund = useRefund();
 
   const total = data.filter((p) => p.status === "paid").reduce((a, b) => a + (b.amount ?? 0), 0);
-  const pending = data.filter((p) => p.status === "pending").reduce((a, b) => a + (b.amount ?? 0), 0);
+  const pending = data.filter((p) => p.status === "pending" || p.status === "refund_pending").reduce((a, b) => a + (b.amount ?? 0), 0);
   const refunded = data.filter((p) => p.status === "refunded").reduce((a, b) => a + (b.amount ?? 0), 0);
 
   function exportCsv() {
@@ -149,19 +172,35 @@ function PaymentsPage() {
                   <th className="px-5 py-3 text-start">{locale === "ar" ? "المبلغ" : "Amount"}</th>
                   <th className="px-5 py-3 text-start">{locale === "ar" ? "العملة" : "Currency"}</th>
                   <th className="px-5 py-3 text-start">{locale === "ar" ? "الحالة" : "Status"}</th>
+                  <th className="px-5 py-3 text-end" />
                 </tr>
               </thead>
               <tbody className="divide-y divide-border/60">
                 {data.map((p) => (
                   <tr key={p.id}>
                     <td className="px-5 py-3 font-mono text-xs">{p.id.slice(0, 10)}</td>
-                    <td className="px-5 py-3 capitalize">{p.provider ?? "—"}</td>
+                    <td className="px-5 py-3 capitalize">
+                      {p.provider ?? "—"}
+                      {(p.sandbox || p.provider === "sandbox" || p.provider === "mock") && <span className="ms-2 rounded-full bg-amber-100 px-1.5 py-0.5 text-[10px] font-bold uppercase text-amber-900">test</span>}
+                      {p.last4 && <span className="ms-2 font-mono text-[11px] text-ink-muted">•••• {p.last4}</span>}
+                    </td>
                     <td className="px-5 py-3 font-semibold">{fmt(p.amount ?? 0, p.currency)}</td>
                     <td className="px-5 py-3 text-xs uppercase">{p.currency ?? "—"}</td>
-                    <td className="px-5 py-3"><span className={`rounded-full px-3 py-1 text-xs capitalize ${p.status === "paid" ? "bg-mint/60" : p.status === "pending" ? "bg-blush/60" : "bg-muted"}`}>{p.status ?? "—"}</span></td>
+                    <td className="px-5 py-3"><span className={`rounded-full px-3 py-1 text-xs capitalize ${p.status === "paid" ? "bg-mint/60" : p.status === "pending" || p.status === "refund_pending" ? "bg-blush/60" : "bg-muted"}`}>{(p.status ?? "—").replace("_", " ")}</span></td>
+                    <td className="px-5 py-3 text-end">
+                      {(p.status === "refund_pending" || (p.status === "paid" && (p.sandbox || p.provider === "sandbox"))) && (
+                        <button
+                          onClick={() => { if (window.confirm(locale === "ar" ? "تأكيد استرداد هذا المبلغ؟" : "Mark this payment as refunded?")) refund.mutate(p.id); }}
+                          disabled={refund.isPending}
+                          className="rounded-full border border-border px-3 py-1 text-xs font-semibold hover:bg-muted disabled:opacity-50"
+                        >
+                          {locale === "ar" ? "استرداد" : "Refund"}
+                        </button>
+                      )}
+                    </td>
                   </tr>
                 ))}
-                {data.length === 0 && (<tr><td colSpan={5} className="px-5 py-10 text-center text-ink-muted">{locale === "ar" ? "لا توجد معاملات." : "No payments yet."}</td></tr>)}
+                {data.length === 0 && (<tr><td colSpan={6} className="px-5 py-10 text-center text-ink-muted">{locale === "ar" ? "لا توجد معاملات." : "No payments yet."}</td></tr>)}
               </tbody>
             </table>
           </div>
@@ -225,17 +264,19 @@ function Kpi({ label, value }: { label: string; value: string }) {
   );
 }
 
-function fmt(amount: number, currency?: string): string {
+/** Amounts are stored in minor units (piastres / cents). */
+function fmt(amountMinor: number, currency?: string): string {
   const cur = currency || "EGP";
+  const amount = amountMinor / 100;
   try { return new Intl.NumberFormat("en-US", { style: "currency", currency: cur }).format(amount); }
   catch { return `${cur} ${amount.toFixed(2)}`; }
 }
 
 function demoPayments(): Payment[] {
   return [
-    { id: "p1", provider: "polar", amount: 900, currency: "EGP", status: "paid" },
-    { id: "p2", provider: "instapay", amount: 1600, currency: "EGP", status: "pending" },
-    { id: "p3", provider: "polar", amount: 900, currency: "EGP", status: "refunded" },
+    { id: "p1", provider: "polar", amount: 90000, currency: "EGP", status: "paid" },
+    { id: "p2", provider: "instapay", amount: 160000, currency: "EGP", status: "pending" },
+    { id: "p3", provider: "polar", amount: 90000, currency: "EGP", status: "refunded" },
   ];
 }
 

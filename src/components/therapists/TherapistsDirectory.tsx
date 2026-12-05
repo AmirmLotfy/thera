@@ -20,6 +20,8 @@ import {
 } from "lucide-react";
 import { motion, useReducedMotion } from "framer-motion";
 import * as React from "react";
+import { useAuth } from "@/lib/auth";
+import { matchScore } from "@/lib/onboarding/options";
 
 export const therapistsSearchSchema = z.object({
   q: z.string().optional(),
@@ -111,9 +113,21 @@ export function TherapistsDirectory({ search, setSearch, variant = "marketing" }
     [search],
   );
 
-  const { data: therapists = [], isLoading } = useTherapists(filters);
+  const { data: rawTherapists = [], isLoading } = useTherapists(filters);
   const active = activeFilterCount(search);
   const app = variant === "app";
+  const { profile } = useAuth();
+  const intake = (profile as { intake?: Parameters<typeof matchScore>[0] } | null)?.intake;
+  // Signed-in patients with no filters applied: order by fit with their onboarding answers.
+  const personalised = app && !!intake && active === 0;
+  const { therapists, bestMatchIds } = React.useMemo(() => {
+    if (!personalised || !intake) return { therapists: rawTherapists, bestMatchIds: new Set<string>() };
+    const scored = rawTherapists.map((th) => ({ th, score: matchScore(intake, th) })).sort((a, b) => b.score - a.score);
+    return {
+      therapists: scored.map((x) => x.th),
+      bestMatchIds: new Set(scored.filter((x) => x.score >= 3).slice(0, 3).map((x) => x.th.id)),
+    };
+  }, [personalised, intake, rawTherapists]);
 
   function updateSearch(patch: Partial<TherapistsSearch>) {
     setSearch({ ...search, ...patch });
@@ -328,6 +342,12 @@ export function TherapistsDirectory({ search, setSearch, variant = "marketing" }
               {isLoading ? t.common.loading : resultsLabel(therapists.length, t, locale)}
             </p>
           </div>
+          {personalised && bestMatchIds.size > 0 ? (
+            <span className="inline-flex w-fit items-center gap-1.5 rounded-full bg-mint/50 px-3 py-1 text-xs font-semibold text-ink">
+              <BadgeCheck className="h-3.5 w-3.5" />
+              {locale === "ar" ? "مرتّبة حسب إجاباتك" : "Sorted by your answers"}
+            </span>
+          ) : null}
           {active > 0 ? (
             <span className="inline-flex w-fit items-center rounded-full bg-lavender/50 px-3 py-1 text-xs font-semibold text-ink">
               {t.therapists.filtersActive.replace("{{count}}", String(active))}
@@ -366,7 +386,13 @@ export function TherapistsDirectory({ search, setSearch, variant = "marketing" }
               initial={reduced ? false : { opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: Math.min(i * 0.04, 0.3) }}
+              className="relative"
             >
+              {bestMatchIds.has(therapist.id) && (
+                <span className="absolute -top-2.5 start-5 z-10 rounded-full bg-ink px-3 py-1 text-[11px] font-semibold text-cream shadow-soft">
+                  {locale === "ar" ? "مناسب لك" : "Good match"}
+                </span>
+              )}
               <TherapistCard t={therapist} locale={locale} />
             </motion.div>
           ))}
@@ -502,9 +528,14 @@ function TherapistCard({
             {t.format !== "in_person" && <span className="inline-flex items-center gap-1"><Video className="h-3 w-3" /> {tr.therapists.formatOnline}</span>}
             {t.format !== "online" && <span className="inline-flex items-center gap-1"><MapPin className="h-3 w-3" /> {tr.therapists.formatInPerson}</span>}
           </div>
-          <p className="font-display text-base font-bold text-ink">
+          <p className="text-end font-display text-base font-bold text-ink">
             {priceLabel(t.pricePerSession, t.currency || "EGP", locale)}
             <span className="text-[11px] font-normal text-ink-muted/80">/{t.sessionMinutes ?? 50}{tr.booking.minutes}</span>
+            {t.pricingMode === "hourly" && t.hourlyRate ? (
+              <span className="block text-[10px] font-normal text-ink-muted/80">
+                {priceLabel(t.hourlyRate, t.currency || "EGP", locale)}{locale === "ar" ? " / ساعة" : "/hr"}
+              </span>
+            ) : null}
           </p>
         </div>
       </div>

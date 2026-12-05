@@ -8,7 +8,7 @@ import {
   type PastTherapist,
 } from "@/lib/queries/dashboard";
 import {
-  Heart, MessageSquare, CalendarCheck, FileText, Bell, Users, Baby, Stethoscope,
+  Heart, MessageSquare, AudioLines, CalendarCheck, FileText, Bell, Users, Baby, Stethoscope,
   Flame, Compass, Smile, ClipboardList, Video, ArrowRight, TrendingUp,
   ShieldCheck, BarChart3, CreditCard, FileCode2, Database, Settings, Activity, Sparkles,
   PhoneOff, Volume2, VolumeX
@@ -114,16 +114,37 @@ function BigCtaDashboard({
             : segment === "bookings" ? "/dashboard/$role/bookings"
               : segment === "find" ? "/dashboard/$role/find"
                 : "/dashboard/$role/reports";
-  return (
+  const card = (
     <Link to={to} params={{ role }} className={`group flex h-full flex-col justify-between rounded-3xl p-6 shadow-soft ${bg}`}>
       <div className="flex items-start justify-between gap-4">
         <Icon className="h-7 w-7" />
         <ArrowRight className="h-5 w-5 opacity-60 transition-transform group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1" />
       </div>
-      <div className="mt-10">
+      <div className={segment === "chat" ? "mt-10 pb-12" : "mt-10"}>
         <h3 className="font-display text-2xl">{title}</h3>
         <p className="mt-1 text-sm opacity-80">{subtitle}</p>
       </div>
+    </Link>
+  );
+  if (segment !== "chat") return card;
+  // Second entry point for the live voice companion (a sibling link — links can't nest).
+  return (
+    <div className="relative h-full">
+      {card}
+      <VoiceChip role={role} dark={tone === "ink"} />
+    </div>
+  );
+}
+
+function VoiceChip({ role, dark }: { role: Exclude<Role, "admin">; dark: boolean }) {
+  const { locale } = useI18n();
+  return (
+    <Link
+      to="/dashboard/$role/voice"
+      params={{ role }}
+      className={`absolute bottom-6 start-6 inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold transition-transform hover:scale-[1.03] ${dark ? "bg-cream text-ink" : "bg-ink text-cream"}`}
+    >
+      <AudioLines className="h-3.5 w-3.5" /> {locale === "ar" ? "أو تحدّث صوتيًا" : "Or talk by voice"}
     </Link>
   );
 }
@@ -314,7 +335,7 @@ function TherapistLiveStatusCard() {
   const active = !!th?.availableNow;
 
   async function handleToggle() {
-    if (!isFirebaseConfigured || !db) return;
+    if (!isFirebaseConfigured || !db || !user) return;
     setToggling(true);
     try {
       const ref = doc(db, "therapists", user.uid);
@@ -468,7 +489,7 @@ function UpcomingSessionsCard({ data, role, patientDashboardRole }: {
           {list.map((s) => (
             <li key={s.id} className="flex items-center justify-between py-3">
               <div>
-                <p className="font-semibold">{mounted ? fmt.format(toDate(s.startsAt)) : ""}</p>
+                <p className="font-semibold" suppressHydrationWarning>{fmt.format(toDate(s.startsAt))}</p>
                 <p className="text-xs text-ink-muted">
                   {role === "therapist"
                     ? `${t.dash.clientLabel} · ${s.patientUid.slice(0, 6)}`
@@ -621,8 +642,8 @@ function YourTherapistsCard({ data, role, locale }: { data?: PastTherapist[] | n
           <li key={item.therapistId} className="flex items-center justify-between gap-3 rounded-2xl border border-border/70 bg-cream p-4">
             <div>
               <p className="font-semibold">{item.therapist?.displayName ?? item.therapistId}</p>
-              <p className="text-xs text-ink-muted">
-                {mounted ? new Date(item.lastBookingAt).toLocaleDateString(locale === "ar" ? "ar-EG" : "en-US") : ""}
+              <p className="text-xs text-ink-muted" suppressHydrationWarning>
+                {new Date(item.lastBookingAt).toLocaleDateString(locale === "ar" ? "ar-EG" : "en-US")}
               </p>
             </div>
             <Link

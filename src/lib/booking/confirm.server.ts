@@ -6,7 +6,7 @@ import { notificationPayload, type NotificationKind } from "@/lib/notifications/
 import { upsertCareThread } from "@/lib/care/threads.server";
 import { careThreadId } from "@/lib/care/ids";
 
-export type ConfirmProvider = "mock" | "manual" | "instapay" | "polar";
+export type ConfirmProvider = "mock" | "manual" | "instapay" | "polar" | "sandbox";
 
 type BookingDoc = {
   patientUid: string;
@@ -19,6 +19,7 @@ type BookingDoc = {
   paymentId?: string | null;
   childId?: string | null;
   childName?: string | null;
+  intakeSummary?: Record<string, unknown> | null;
 };
 
 type ConfirmOptions = {
@@ -29,11 +30,12 @@ type ConfirmOptions = {
 export async function confirmBookingPayment(
   db: Firestore,
   bookingRef: DocumentReference,
-  booking: BookingDoc,
+  bookingInput: BookingDoc | FirebaseFirestore.DocumentData,
   uid: string,
   provider: ConfirmProvider,
   options: ConfirmOptions = {},
 ) {
+  const booking = bookingInput as BookingDoc;
   const bookingId = bookingRef.id;
   const snap = await bookingRef.get();
   if (snap.exists && snap.data()?.status === "confirmed") {
@@ -128,6 +130,7 @@ export async function confirmBookingPayment(
       patientName,
       childId: booking.childId ?? null,
       childName: booking.childName ?? null,
+      intakeSummary: booking.intakeSummary ?? null,
       slotId: booking.slotId ?? null,
       startsAt: booking.startsAt ?? null,
       endsAt: booking.endsAt ?? null,

@@ -3,9 +3,9 @@ import { SiteShell } from "@/components/site/SiteShell";
 import { RouteGuard } from "@/components/site/RouteGuard";
 import { useI18n } from "@/i18n/I18nProvider";
 import { useAuth } from "@/lib/auth";
-import { db, isFirebaseConfigured, auth, storage } from "@/lib/firebase";
+import { db, isFirebaseConfigured, auth } from "@/lib/firebase";
 import { doc, updateDoc } from "firebase/firestore";
-import { ref as storageRef, uploadBytes, getDownloadURL } from "firebase/storage";
+import { uploadFile, uploadErrorMessage, UploadError } from "@/lib/uploads/client";
 import { updateProfile, deleteUser } from "firebase/auth";
 import { Camera, Bell, Lock, Globe, Trash2, Loader2, Check, Eye, EyeOff, X } from "lucide-react";
 import * as React from "react";
@@ -22,7 +22,7 @@ export const Route = createFileRoute("/dashboard/$role/profile")({
 
 function ProfilePage() {
   const { t, locale, toggle } = useI18n();
-  const { profile, user, logout, changePassword } = useAuth();
+  const { profile, user, logout, changePassword, effectiveRole } = useAuth();
 
   const [displayName, setDisplayName] = React.useState(profile?.displayName ?? "");
   const [saving, setSaving] = React.useState(false);
@@ -58,7 +58,7 @@ function ProfilePage() {
   }, [profile]);
 
   async function uploadAvatar(file: File) {
-    if (!user || !storage || !isFirebaseConfigured || !db) {
+    if (!user || !isFirebaseConfigured || !db) {
       toast.error(locale === "ar" ? "الاتصال غير جاهز." : "Connection not ready.");
       return;
     }
@@ -66,23 +66,24 @@ function ProfilePage() {
       toast.error(t.profile.avatarWrongType);
       return;
     }
-    if (file.size > 1024 * 1024) {
+    if (file.size > 8 * 1024 * 1024) {
       toast.error(t.profile.avatarTooLarge);
       return;
     }
     setAvatarBusy(true);
     try {
-      const ext = (file.name.split(".").pop() || "jpg").slice(0, 8);
-      const path = `avatars/${user.uid}/avatar.${ext}`;
-      const r = storageRef(storage, path);
-      await uploadBytes(r, file);
-      const url = await getDownloadURL(r);
+      // Resized in the browser, stored via our upload API (works on the free Firebase plan).
+      const up = await uploadFile(file, "avatar");
+      const url = `${window.location.origin}${up.url}`;
       await updateProfile(user, { photoURL: url });
       await updateDoc(doc(db, "users", user.uid), { photoURL: url, updatedAt: new Date() });
+      if (effectiveRole === "therapist") {
+        await updateDoc(doc(db, "therapists", user.uid), { photoUrl: url, updatedAt: new Date().toISOString() }).catch(() => {});
+      }
       toast.success(t.profile.avatarSaved);
     } catch (e) {
       console.error(e);
-      toast.error(t.profile.avatarFailed);
+      toast.error(e instanceof UploadError ? uploadErrorMessage(e.code, locale as "en" | "ar") : t.profile.avatarFailed);
     } finally {
       setAvatarBusy(false);
     }

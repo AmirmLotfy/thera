@@ -123,6 +123,7 @@ export const CRISIS_REGEX = new RegExp(
     "انتحار", "أنتحر", "انهي حياتي", "أنهي حياتي", "ابي اموت", "أبي أموت",
     "أريد ان اموت", "أريد أن أموت", "اؤذي نفسي", "أؤذي نفسي", "أجرح نفسي",
     "لا أستحق الحياة", "لا أريد العيش",
+    "عايز اموت", "عايزة اموت", "نفسي اموت", "هموت نفسي", "هقتل نفسي", "اقتل نفسي", "أقتل نفسي",
   ].join("|"),
   "i",
 );
@@ -140,7 +141,9 @@ const AFFECT_REGEX = new RegExp(
   [
     "hopeless", "worthless", "pointless", "no point", "can't go on", "can't take it",
     "alone", "nobody cares", "give up", "exhausted", "empty", "numb",
+    "can't do this anymore", "no way out", "trapped", "burden", "disappear",
     "لا أمل", "لا قيمة لي", "مش قادر", "تعبت", "لا أحد", "فارغ", "خدّر",
+    "مفيش فايدة", "مخنوق", "عايز اختفي", "عايزة اختفي", "تعبت من كل حاجة", "انا عبء", "أنا عبء",
   ].join("|"),
   "i",
 );
@@ -213,4 +216,7 @@ export function crisisReplyFor(localeHint: "en" | "ar" | undefined, text: string
 
 export const INTAKE_ANALYSIS_SYS = `You read intake answers from a user on a bilingual (EN/AR) mental wellness platform called Thera. Produce a structured JSON analysis. The summary should be 3-4 sentences in the user's locale. suggestedSpecialties must only use: anxiety, depression, relationships, trauma, children, teens, parenting, sleep, work_stress, self_esteem, grief, adhd, addictions, eating, couples, general. RESPOND UNMISTAKABLY IN THE USER'S LOCALE LANGUAGE for natural-language string fields.`;
 
-export const SESSION_SUMMARY_SYS = `You are helping a therapist turn a session note into a warm, plain-language summary for their patient. Produce TWO summaries separated by "---" — first in English, then in Arabic. Each summary must be 4–6 sentences, written in the second person, avoid jargon, and end with 2–3 gentle suggested next steps as a bullet list. Never add clinical disclaimers beyond "please reach out if anything feels harder than usual".`;
+export const SESSION_SUMMARY_SYS = `You help a licensed therapist turn their private session note into a warm, plain-language summary for their client.
+Write in the second person ("you"), avoid jargon and diagnoses, and never invent details that are not in the note.
+Return JSON with: summaryEn (4–6 sentences, English), summaryAr (the same content in clear Modern Standard Arabic), nextStepsEn and nextStepsAr (2–3 short, gentle, practical next steps each).
+Do not add clinical disclaimers beyond "please reach out if anything feels harder than usual".`;

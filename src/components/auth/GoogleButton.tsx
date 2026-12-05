@@ -1,9 +1,9 @@
 import * as React from "react";
 import { useAuth } from "@/lib/auth";
 import { useNavigate } from "@tanstack/react-router";
-import { consumePostLoginRedirect } from "@/lib/auth-redirect";
+import { consumePostLoginRedirect, savePostLoginRedirect } from "@/lib/auth-redirect";
 
-export function GoogleButton({ label = "Continue with Google" }: { label?: string }) {
+export function GoogleButton({ label = "Continue with Google", redirectTo }: { label?: string; redirectTo?: string }) {
   const { signInWithGoogle, configured, effectiveRole } = useAuth();
   const nav = useNavigate();
   const [loading, setLoading] = React.useState(false);
@@ -12,6 +12,9 @@ export function GoogleButton({ label = "Continue with Google" }: { label?: strin
   async function handle() {
     setErr(null);
     if (!configured) { setErr("Connect Firebase to enable Google sign-in."); return; }
+    // Persist the intended destination so it survives a full-page redirect
+    // (the popup→redirect fallback navigates away and back).
+    if (redirectTo) savePostLoginRedirect(redirectTo);
     setLoading(true);
     try {
       await signInWithGoogle();

@@ -2,6 +2,7 @@ import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useI18n } from "@/i18n/I18nProvider";
 import { useAuth } from "@/lib/auth";
 import { GoogleButton } from "@/components/auth/GoogleButton";
+import { consumePostLoginRedirect } from "@/lib/auth-redirect";
 import * as React from "react";
 
 export const Route = createFileRoute("/auth/signup")({
@@ -10,8 +11,25 @@ export const Route = createFileRoute("/auth/signup")({
 
 function SignupPage() {
   const { t } = useI18n();
-  const { signUp, configured } = useAuth();
+  const { signUp, configured, user, effectiveRole, loading: authLoading } = useAuth();
   const nav = useNavigate();
+
+  // Route an authenticated user away from the signup form once auth resolves —
+  // covers a Google sign-up returning via the popup→redirect fallback.
+  React.useEffect(() => {
+    if (authLoading || !user) return;
+    const stored = consumePostLoginRedirect();
+    if (stored !== "/auth/role" && stored.startsWith("/")) {
+      window.location.assign(stored);
+      return;
+    }
+    if (effectiveRole) {
+      void nav({ to: "/dashboard/$role", params: { role: effectiveRole } });
+      return;
+    }
+    void nav({ to: "/auth/role" });
+  }, [user, authLoading, effectiveRole, nav]);
+
   const [name, setName] = React.useState("");
   const [email, setEmail] = React.useState("");
   const [password, setPassword] = React.useState("");

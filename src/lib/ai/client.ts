@@ -6,7 +6,7 @@ export type ClientMessage = { role: "user" | "assistant"; content: string };
 type StreamCallbacks = {
   onDelta?: (text: string) => void;
   onCrisis?: (payload: { hotlines?: boolean }) => void;
-  onDone?: (payload: { crisis?: boolean; demo?: boolean }) => void;
+  onDone?: (payload: { crisis?: boolean; demo?: boolean; conversationId?: string | null }) => void;
   onError?: (err: Error) => void;
 };
 
@@ -39,7 +39,7 @@ export async function streamChat(
     return;
   }
   if (!res.ok || !res.body) {
-    const msg = `Chat request failed (${res.status})`;
+    const msg = res.status === 401 ? "unauthorized" : `http_${res.status}`;
     cb.onError?.(new Error(msg));
     return;
   }
@@ -64,7 +64,7 @@ export async function streamChat(
         try { data = JSON.parse(dataMatch[1]); } catch { /* ignore */ }
         if (event === "delta")  cb.onDelta?.((data as { text?: string }).text ?? "");
         if (event === "crisis") cb.onCrisis?.(data as { hotlines?: boolean });
-        if (event === "done")   cb.onDone?.(data as { crisis?: boolean; demo?: boolean });
+        if (event === "done")   cb.onDone?.(data as { crisis?: boolean; demo?: boolean; conversationId?: string | null });
         if (event === "error")  cb.onError?.(new Error((data as { message?: string }).message ?? "stream error"));
       }
     }

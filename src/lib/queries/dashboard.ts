@@ -122,12 +122,8 @@ export function useMyBookingsLive(uid: string | undefined | null, role: "patient
   const sortedData = React.useMemo(() => {
     if (!live.data) return [];
     return [...live.data].sort((a, b) => {
-      const t1 = a.createdAt && typeof a.createdAt === "object" && "toMillis" in a.createdAt
-        ? (a.createdAt as { toMillis: () => number }).toMillis()
-        : new Date(a.createdAt ?? 0).getTime();
-      const t2 = b.createdAt && typeof b.createdAt === "object" && "toMillis" in b.createdAt
-        ? (b.createdAt as { toMillis: () => number }).toMillis()
-        : new Date(b.createdAt ?? 0).getTime();
+      const t1 = createdMs(a.createdAt);
+      const t2 = createdMs(b.createdAt);
       return t2 - t1;
     });
   }, [live.data]);
@@ -190,12 +186,8 @@ export function usePastTherapists(uid: string | undefined | null) {
       const docs = [...snap.docs].sort((a, b) => {
         const aData = a.data() as Booking;
         const bData = b.data() as Booking;
-        const t1 = aData.createdAt && typeof aData.createdAt === "object" && "toMillis" in aData.createdAt
-          ? (aData.createdAt as { toMillis: () => number }).toMillis()
-          : new Date(aData.createdAt ?? 0).getTime();
-        const t2 = bData.createdAt && typeof bData.createdAt === "object" && "toMillis" in bData.createdAt
-          ? (bData.createdAt as { toMillis: () => number }).toMillis()
-          : new Date(bData.createdAt ?? 0).getTime();
+        const t1 = createdMs(aData.createdAt);
+        const t2 = createdMs(bData.createdAt);
         return t2 - t1;
       });
       const byTherapist = new Map<string, PastTherapist>();
@@ -321,4 +313,12 @@ function demoAchievements(): Achievement[] {
     { id: "a1", key: "first_check_in", unlockedAt: new Date() },
     { id: "a2", key: "streak_3", unlockedAt: new Date() },
   ];
+}
+
+/** Firestore Timestamp | ISO string | Date → epoch ms (0 when missing). */
+function createdMs(v: unknown): number {
+  if (!v) return 0;
+  if (typeof v === "object" && v !== null && "toMillis" in v) return (v as { toMillis: () => number }).toMillis();
+  const t = new Date(v as string | number | Date).getTime();
+  return Number.isNaN(t) ? 0 : t;
 }

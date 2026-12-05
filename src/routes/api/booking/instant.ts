@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { effectiveSessionPrice } from "@/lib/pricing";
 import { adminDb, verifyIdToken } from "@/lib/firebase.server";
 import { Timestamp } from "firebase-admin/firestore";
-import { confirmBookingPayment } from "@/lib/booking/confirm.server";
 
 type InstantRequest = {
   therapistId: string;
@@ -59,10 +59,15 @@ export const Route = createFileRoute("/api/booking/instant")({
             return Response.json({ error: "therapist-offline" }, { status: 409 });
           }
 
+          if (therapistId === uid) {
+            return Response.json({ error: "cannot-book-self" }, { status: 400 });
+          }
+
           const now = Timestamp.now();
           const durationMinutes = therapist.sessionMinutes ?? 50;
-          const endsAtDate = new Date(Date.now() + durationMinutes * 60 * 1000);
-          const endsAt = Timestamp.fromDate(endsAtDate);
+          // Store ISO strings like scheduled bookings so sorting/display stay consistent.
+          const startsAt = new Date().toISOString();
+          const endsAt = new Date(Date.now() + durationMinutes * 60 * 1000).toISOString();
 
           const bookingData = {
             slotId: null, // Bypasses slots query because it is an instant session
@@ -71,37 +76,25 @@ export const Route = createFileRoute("/api/booking/instant")({
             childId: childId ?? null,
             childName,
             status: "pending_payment",
-            amount: therapist.pricePerSession ?? 0,
+            amount: effectiveSessionPrice(therapist),
             currency: therapist.currency ?? "EGP",
             notes: notes ?? null,
             sessionId: null,
             paymentId: null,
             paymentProvider: null,
-            startsAt: now,
+            startsAt,
             endsAt,
+            therapistName: therapist.displayName ?? null,
             createdAt: now,
             updatedAt: now,
             isInstant: true,
           };
 
-          // Create the booking first
+          // The patient pays first (sandbox card / Polar / InstaPay); the
+          // session room is created when payment is confirmed.
           await bookingRef.set(bookingData);
 
-          // Confirm the booking payment immediately to start the session room
-          const confirmResult = await confirmBookingPayment(
-            db,
-            bookingRef,
-            bookingData,
-            uid,
-            "mock",
-            { patientNotificationKind: "booking.confirmed" }
-          );
-
-          return Response.json({
-            ok: true,
-            bookingId: bookingRef.id,
-            sessionId: confirmResult.sessionId,
-          });
+          return Response.json({ ok: true, bookingId: bookingRef.id, requiresPayment: true });
         } catch (err) {
           const msg = err instanceof Error ? err.message : String(err);
           return Response.json({ error: msg }, { status: 500 });

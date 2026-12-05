@@ -4,6 +4,7 @@ export type BlogArticle = {
   slug: string;
   category: string;
   status: "published";
+  cover?: string;
   en: { title: string; excerpt: string; body: string };
   ar: { title: string; excerpt: string; body: string };
 };

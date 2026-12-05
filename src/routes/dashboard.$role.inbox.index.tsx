@@ -43,9 +43,12 @@ function InboxListPage() {
       const next: Record<string, string> = {};
       await Promise.all(threads.map(async (t) => {
         const otherId = queryRole === "therapist" ? t.patientUid : t.therapistId;
+        const stored = (t as { patientName?: string | null; therapistName?: string | null })[queryRole === "therapist" ? "patientName" : "therapistName"];
+        if (stored) { next[t.id] = stored; return; }
+        if (queryRole === "therapist") { next[t.id] = locale === "ar" ? "مريض" : "Patient"; return; }
         try {
-          const coll = queryRole === "therapist" ? "users" : "therapists";
-          const snap = await getDoc(doc(db, coll, otherId));
+          const coll = "therapists";
+          const snap = await getDoc(doc(db!, coll, otherId));
           if (snap.exists()) {
             const d = snap.data() as UserDoc | TherapistDoc;
             next[t.id] = ("displayName" in d ? d.displayName : otherId) ?? otherId;
@@ -55,7 +58,7 @@ function InboxListPage() {
       if (!cancel) setLabels(next);
     })();
     return () => { cancel = true; };
-  }, [threads, queryRole]);
+  }, [threads, queryRole, locale]);
 
   return (
     <SiteShell>

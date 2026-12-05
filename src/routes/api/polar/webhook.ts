@@ -24,7 +24,7 @@ export const Route = createFileRoute("/api/polar/webhook")({
         const db = adminDb();
         if (!db) return new Response("Firestore unavailable", { status: 500 });
 
-        if (event.type === "checkout.updated" || event.type === "order.paid" || event.type === "order.created") {
+        if (event.type === "checkout.updated" || event.type === "order.paid") {
           const data = event.data as Record<string, unknown> & { metadata?: Record<string, string>; status?: string };
           const bookingId = data?.metadata?.bookingId;
           if (!bookingId) return Response.json({ ok: true, skipped: "no bookingId" });
@@ -32,9 +32,18 @@ export const Route = createFileRoute("/api/polar/webhook")({
           const snap = await bookingRef.get();
           if (!snap.exists) return Response.json({ ok: true, skipped: "booking missing" });
           const booking = snap.data()!;
-          const paid = event.type === "order.paid" || event.type === "order.created" || (event.type === "checkout.updated" && data.status === "succeeded");
+          const paid = event.type === "order.paid" || (event.type === "checkout.updated" && data.status === "succeeded");
           if (!paid) return Response.json({ ok: true, skipped: "not paid yet" });
           if (booking.status === "confirmed") return Response.json({ ok: true, skipped: "already confirmed" });
+          if (booking.status !== "pending_payment") {
+            // Paid after the hold expired/cancelled — record it for an admin refund.
+            await db.collection("adminLogs").add({
+              kind: "system",
+              payload: { action: "polar_paid_after_cancel", bookingId, status: booking.status },
+              at: new Date(), createdAt: new Date(),
+            });
+            return Response.json({ ok: true, skipped: "booking not payable" });
+          }
 
           await confirmBookingPayment(db, bookingRef, booking, booking.patientUid, "polar");
         }

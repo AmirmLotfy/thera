@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { adminDb, verifyIdToken } from "@/lib/firebase.server";
+import { adminDb, isAdminCaller, verifyIdToken } from "@/lib/firebase.server";
 import { confirmBookingPayment } from "@/lib/booking/confirm.server";
 import { Timestamp } from "firebase-admin/firestore";
 import { notificationPayload } from "@/lib/notifications/copy";
@@ -28,9 +28,10 @@ export const Route = createFileRoute("/api/admin/instapay/verify")({
         if (!bookingSnap.exists) return new Response("Booking missing", { status: 404 });
         const booking = bookingSnap.data()!;
 
-        const isAdmin = (decoded as unknown as { role?: string }).role === "admin" || (decoded as unknown as { admin?: boolean }).admin === true;
         const isOwnerTherapist = booking.therapistId === decoded.uid;
-        if (!isAdmin && !isOwnerTherapist) return new Response("Forbidden", { status: 403 });
+        if (!isOwnerTherapist && !(await isAdminCaller(decoded))) return new Response("Forbidden", { status: 403 });
+        if (proof.status !== "pending_review") return Response.json({ error: "already-reviewed", status: proof.status }, { status: 409 });
+        if (booking.status !== "awaiting_verification") return Response.json({ error: "booking-not-awaiting", status: booking.status }, { status: 409 });
         const now = Timestamp.now();
 
         if (body.decision === "reject") {
@@ -42,7 +43,8 @@ export const Route = createFileRoute("/api/admin/instapay/verify")({
                 status: "open",
                 bookingId: null,
                 lockedBy: null,
-                updatedAt: now,
+                lockedAt: null,
+                updatedAt: now.toDate().toISOString(),
               });
             }
             if (booking.paymentId) {
@@ -50,6 +52,7 @@ export const Route = createFileRoute("/api/admin/instapay/verify")({
             }
             tx.set(db.collection("notifications").doc(), {
               ...notificationPayload(booking.patientUid, "payment.rejected"),
+              bookingId: proof.bookingId,
               createdAt: now,
             });
             tx.set(db.collection("adminLogs").doc(), {

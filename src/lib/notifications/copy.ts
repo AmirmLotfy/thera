@@ -12,6 +12,7 @@ export type NotificationKind =
   | "report.ready"
   | "payment.rejected"
   | "payment.confirmed"
+  | "payment.refunded"
   | "instapay.proof_received"
   | "care.message"
   | "approval.granted"
@@ -57,6 +58,12 @@ const COPY: Record<NotificationKind, Omit<BilingualNotification, "kind">> = {
     titleAr: "تم تأكيد الدفع",
     bodyEn: "Your therapist confirmed your InstaPay transfer. Your session is now booked.",
     bodyAr: "أكّد معالجك استلام تحويل InstaPay. جلستك محجوزة الآن.",
+  },
+  "payment.refunded": {
+    titleEn: "Refund issued",
+    titleAr: "تم استرداد المبلغ",
+    bodyEn: "Your session was cancelled and your payment has been refunded. You can see it under Payments.",
+    bodyAr: "تم إلغاء جلستك واسترداد المبلغ. يمكنك رؤيته في صفحة المدفوعات.",
   },
   "instapay.proof_received": {
     titleEn: "New payment proof to review",

@@ -5,12 +5,16 @@ import { verifyIdToken } from "@/lib/firebase.server";
 const MAX_BYTES = 8 * 1024 * 1024;
 const MIN_BYTES = 80;
 
-/** Gemini accepts browser WebM/Opus clips reliably as `video/webm`. */
+/**
+ * Browser recorders produce WebM/Opus (Chrome, Firefox) or MP4/AAC (Safari).
+ * Codec parameters are dropped; Gemini sniffs the container itself.
+ */
 function normalizeAudioMime(type: string): string {
   const t = (type || "").split(";")[0].trim().toLowerCase();
-  if (t.includes("webm")) return "video/webm";
+  if (t.includes("webm")) return "audio/webm";
+  if (t === "video/mp4" || t === "audio/x-m4a") return "audio/mp4";
   if (t.startsWith("audio/")) return t;
-  return "video/webm";
+  return "audio/webm";
 }
 
 export const Route = createFileRoute("/api/ai/transcribe")({

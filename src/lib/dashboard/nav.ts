@@ -2,7 +2,7 @@ import type { LucideIcon } from "lucide-react";
 import {
   Home, MessageSquare, Smile, CalendarCheck, FileText, Bell, User,
   Zap, Users, Clock, DollarSign, Settings, BarChart2, ShieldCheck,
-  BookOpen, Brain, Video, Banknote, Search, Inbox,
+  BookOpen, Brain, Video, Banknote, Search, Inbox, AudioLines,
 } from "lucide-react";
 import type { Role } from "@/lib/auth";
 
@@ -16,7 +16,11 @@ export type DashboardNavItem = {
   isPrimary: boolean;
 };
 
+const voiceItem = (r: string): DashboardNavItem =>
+  ({ id: "voice", to: `/dashboard/${r}/voice`, icon: AudioLines, labelEn: "Voice chat", labelAr: "محادثة صوتية", isPrimary: false });
+
 const secondaryPatient = (r: string): DashboardNavItem[] => [
+  voiceItem(r),
   { id: "inbox", to: `/dashboard/${r}/inbox`, icon: Inbox, labelEn: "Inbox", labelAr: "الرسائل", isPrimary: false },
   { id: "reports", to: `/dashboard/${r}/reports`, icon: FileText, labelEn: "Reports", labelAr: "التقارير", isPrimary: false },
   { id: "notifications", to: `/dashboard/${r}/notifications`, icon: Bell, labelEn: "Notifications", labelAr: "الإشعارات", isPrimary: false },
@@ -57,6 +61,7 @@ export function getDashboardNavItems(role: Role): DashboardNavItem[] {
       { id: "vibe", to: `/dashboard/${r}/vibe`, icon: Zap, labelEn: "Vibe", labelAr: "الطاقة", isPrimary: true },
       { id: "chat", to: `/dashboard/${r}/chat`, icon: MessageSquare, labelEn: "AI companion", labelAr: "المرافق", isPrimary: true },
       { id: "mood", to: `/dashboard/${r}/mood`, icon: Smile, labelEn: "Mood", labelAr: "المزاج", isPrimary: true },
+      voiceItem(r),
       { id: "bookings", to: `/dashboard/${r}/bookings`, icon: CalendarCheck, labelEn: "Bookings", labelAr: "الحجوزات", isPrimary: false },
       { id: "inbox", to: `/dashboard/${r}/inbox`, icon: Inbox, labelEn: "Inbox", labelAr: "الرسائل", isPrimary: false },
       { id: "reports", to: `/dashboard/${r}/reports`, icon: FileText, labelEn: "Reports", labelAr: "التقارير", isPrimary: false },
@@ -71,7 +76,7 @@ export function getDashboardNavItems(role: Role): DashboardNavItem[] {
       { id: "home", to: `/dashboard/${r}`, icon: Home, labelEn: "Home", labelAr: "الرئيسية", isPrimary: true },
       { id: "bookings", to: `/dashboard/${r}/bookings`, icon: CalendarCheck, labelEn: "Bookings", labelAr: "الحجوزات", isPrimary: true },
       { id: "inbox", to: `/dashboard/${r}/inbox`, icon: Inbox, labelEn: "Inbox", labelAr: "الرسائل", isPrimary: true },
-      { id: "availability", to: `/dashboard/${r}/availability`, icon: Clock, labelEn: "Availability", labelAr: "الأوقات", isPrimary: true },
+      { id: "availability", to: `/dashboard/${r}/availability`, icon: Clock, labelEn: "Schedule", labelAr: "الجدول", isPrimary: true },
       { id: "sessions", to: `/dashboard/${r}/sessions`, icon: Video, labelEn: "Sessions", labelAr: "الجلسات", isPrimary: true },
       { id: "instapay", to: `/dashboard/${r}/instapay`, icon: Banknote, labelEn: "InstaPay proofs", labelAr: "إثباتات InstaPay", isPrimary: false },
       { id: "reports", to: `/dashboard/${r}/reports`, icon: FileText, labelEn: "Reports", labelAr: "التقارير", isPrimary: false },

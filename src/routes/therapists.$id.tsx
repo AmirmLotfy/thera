@@ -12,6 +12,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import type { Locale } from "@/lib/types";
 import { toast } from "sonner";
 import * as React from "react";
+import { SPECIALTY_OPTIONS, label } from "@/lib/onboarding/options";
 
 export const Route = createFileRoute("/therapists/$id")({
   head: ({ params }) => ({
@@ -89,7 +90,7 @@ function TherapistDetail() {
 
   async function handleStartInstantSession() {
     if (!user) {
-      void nav({ to: "/auth/login", search: { redirect: `/therapists/${therapist.id}` } });
+      void nav({ to: "/auth/login", search: { redirect: `/therapists/${therapist!.id}` } });
       return;
     }
     const currentRole = effectiveRole ?? profile?.role ?? "adult";
@@ -105,7 +106,7 @@ function TherapistDetail() {
         method: "POST",
         headers: { "Content-Type": "application/json", Authorization: `Bearer ${idToken}` },
         body: JSON.stringify({
-          therapistId: therapist.id,
+          therapistId: therapist!.id,
           childId: isParent && selectedChildId ? selectedChildId : undefined,
         }),
       });
@@ -113,15 +114,12 @@ function TherapistDetail() {
         const errText = await res.text();
         throw new Error(errText);
       }
-      const data = await res.json();
-      if (data.sessionId) {
-        toast.success(locale === "ar" ? "تم بدء الجلسة الفورية بنجاح!" : "Instant session started successfully!");
-        void nav({
-          to: "/dashboard/$role/sessions/$id",
-          params: { role: currentRole, id: data.sessionId },
-        });
+      const data = await res.json() as { bookingId?: string; sessionId?: string };
+      if (data.bookingId) {
+        toast.success(locale === "ar" ? "خطوة أخيرة: أكمل الدفع لبدء الجلسة." : "One last step: complete payment to start your session.");
+        void nav({ to: "/checkout/$bookingId", params: { bookingId: data.bookingId } });
       } else {
-        throw new Error("No sessionId returned");
+        throw new Error("No bookingId returned");
       }
     } catch (err) {
       console.error("instant booking error", err);
@@ -219,7 +217,7 @@ function TherapistDetail() {
             <div className="mt-5 grid gap-3 rounded-[2rem] border border-border/60 bg-card p-5 text-sm shadow-soft">
               <Stat Icon={Globe} label={t.therapists.speaks} value={therapist.languages.map((l) => (l === "en" ? t.therapists.speaksEnglish : t.therapists.speaksArabic)).join(" · ")} />
               <Stat Icon={Award} label={t.therapists.experience} value={`${therapist.yearsExperience ?? 0} ${t.therapists.yearsExperience}`} />
-              <Stat Icon={Clock} label={t.therapists.sessionLabel} value={`${therapist.sessionMinutes ?? 50} ${t.booking.minutes} · ${priceLabel(therapist.pricePerSession, currency, locale)}`} />
+              <Stat Icon={Clock} label={t.therapists.sessionLabel} value={`${therapist.sessionMinutes ?? 50} ${t.booking.minutes} · ${priceLabel(therapist.pricePerSession, currency, locale)}${therapist.pricingMode === "hourly" && therapist.hourlyRate ? ` (${priceLabel(therapist.hourlyRate, currency, locale)}${locale === "ar" ? " / ساعة" : "/hr"})` : ""}`} />
               <Stat
                 Icon={therapist.format === "in_person" ? MapPin : Video}
                 label={t.therapists.formatLabel}
@@ -272,7 +270,7 @@ function TherapistDetail() {
             <Section title={t.therapists.specialties}>
               <div className="flex flex-wrap gap-2">
                 {therapist.specialties.map((s) => (
-                  <span key={s} className="rounded-full bg-muted px-3 py-1 text-xs font-medium capitalize">{s.replace(/_/g, " ")}</span>
+                  <span key={s} className="rounded-full bg-muted px-3 py-1 text-xs font-medium">{SPECIALTY_OPTIONS.some((o) => o.id === s) ? label(SPECIALTY_OPTIONS, s, locale === "ar") : s.replace(/_/g, " ")}</span>
                 ))}
               </div>
             </Section>
@@ -356,7 +354,7 @@ function MessageTherapistButton({ therapistId }: { therapistId: string }) {
   const { user, effectiveRole, profile } = useAuth();
   const nav = useNavigate();
   const [loading, setLoading] = React.useState(false);
-  const role = (effectiveRole ?? profile?.role ?? "adult") as "adult" | "parent" | "teen" | "therapist";
+  const role = (effectiveRole ?? profile?.role ?? "adult") as "adult" | "parent" | "teen" | "therapist" | "admin";
 
   async function handleClick() {
     if (!user) {

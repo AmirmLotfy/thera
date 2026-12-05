@@ -1,10 +1,23 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { adminDb, verifyIdToken } from "@/lib/firebase.server";
 import { Timestamp } from "firebase-admin/firestore";
+import { adminDb, isAdminCaller, verifyIdToken } from "@/lib/firebase.server";
 import { notificationPayload } from "@/lib/notifications/copy";
+import { toIso } from "@/lib/availability/schedule";
 
-type Body = { bookingId: string; reason?: string };
+type Body = { bookingId: string; reason?: string; preview?: boolean };
 
+/** Patients get a full refund when cancelling at least this long before the session. */
+const FREE_CANCEL_HOURS = 24;
+
+/**
+ * Cancel a booking and apply the refund policy:
+ *  - therapist or admin cancels → full refund
+ *  - patient cancels ≥ 24h before → full refund
+ *  - patient cancels < 24h before → no refund
+ * Test-mode payments (sandbox card, mock) are refunded instantly; Polar and
+ * InstaPay refunds are marked `refund_pending` for an admin to complete.
+ * `preview: true` returns the outcome without changing anything.
+ */
 export const Route = createFileRoute("/api/booking/cancel")({
   server: {
     handlers: {
@@ -15,9 +28,9 @@ export const Route = createFileRoute("/api/booking/cancel")({
         if (!db) return new Response("Firestore unavailable", { status: 500 });
 
         let body: Body;
-        try { body = await request.json() as Body; }
-        catch { return new Response("Bad JSON", { status: 400 }); }
-        const { bookingId, reason } = body ?? {};
+        try { body = (await request.json()) as Body; } catch { return new Response("Bad JSON", { status: 400 }); }
+        const { bookingId } = body ?? {};
+        const reason = String(body?.reason ?? "").slice(0, 300) || null;
         if (!bookingId) return new Response("bookingId required", { status: 400 });
 
         const bookingRef = db.collection("bookings").doc(bookingId);
@@ -25,21 +38,41 @@ export const Route = createFileRoute("/api/booking/cancel")({
         if (!snap.exists) return new Response("Booking not found", { status: 404 });
         const booking = snap.data()!;
 
-        const isOwner = booking.patientUid === decoded.uid || booking.therapistId === decoded.uid;
-        const isAdmin = (decoded as unknown as { role?: string }).role === "admin" || (decoded as unknown as { admin?: boolean }).admin === true;
-        if (!isOwner && !isAdmin) return new Response("Forbidden", { status: 403 });
+        const isPatient = booking.patientUid === decoded.uid;
+        const isTherapist = booking.therapistId === decoded.uid;
+        const isAdmin = !isPatient && !isTherapist ? await isAdminCaller(decoded) : false;
+        if (!isPatient && !isTherapist && !isAdmin) return new Response("Forbidden", { status: 403 });
 
-        const cancellable: string[] = ["pending_payment", "awaiting_verification", "confirmed"];
+        const cancellable = ["pending_payment", "awaiting_verification", "confirmed"];
         if (!cancellable.includes(booking.status)) {
-          return Response.json({ error: "Booking cannot be cancelled in its current state" }, { status: 409 });
+          return Response.json({ error: "not-cancellable", status: booking.status }, { status: 409 });
+        }
+
+        const startsIso = toIso(booking.startsAt);
+        const hoursBefore = startsIso ? (new Date(startsIso).getTime() - Date.now()) / 3600_000 : Infinity;
+        const paid = booking.status === "confirmed" || booking.status === "awaiting_verification";
+        const refundEligible = paid && (!isPatient || hoursBefore >= FREE_CANCEL_HOURS || booking.status === "awaiting_verification");
+        const provider = (booking.paymentProvider as string | undefined) ?? null;
+        const instantRefund = provider === "sandbox" || provider === "mock";
+        const refundStatus = !paid ? null : refundEligible ? (instantRefund ? "refunded" : "refund_pending") : "no_refund";
+
+        if (body.preview) {
+          return Response.json({ refundEligible, refundStatus, hoursBefore: Number.isFinite(hoursBefore) ? Math.round(hoursBefore) : null, freeCancelHours: FREE_CANCEL_HOURS });
         }
 
         const now = Timestamp.now();
+        const cancelledBy = isPatient ? "patient" : isTherapist ? "therapist" : "admin";
         await db.runTransaction(async (tx) => {
+          const sessionRef = booking.sessionId ? db.collection("sessions").doc(booking.sessionId) : null;
+          const sessionSnap = sessionRef ? await tx.get(sessionRef) : null;
+
           tx.update(bookingRef, {
-            status: "cancelled",
+            status: refundStatus === "refunded" ? "refunded" : "cancelled",
             cancellationReason: reason ?? "user_requested",
-            cancelledBy: decoded.uid,
+            cancelledBy,
+            cancelledByUid: decoded.uid,
+            cancelledAt: now,
+            refundStatus,
             updatedAt: now,
           });
 
@@ -48,42 +81,39 @@ export const Route = createFileRoute("/api/booking/cancel")({
               status: "open",
               bookingId: null,
               lockedBy: null,
+              lockedAt: null,
+              updatedAt: now.toDate().toISOString(),
+            });
+          }
+          if (sessionRef && sessionSnap?.exists) {
+            tx.update(sessionRef, { status: "cancelled", updatedAt: now });
+          }
+          if (booking.paymentId && paid) {
+            tx.set(db.collection("payments").doc(booking.paymentId), {
+              status: refundStatus === "refunded" ? "refunded" : refundStatus === "refund_pending" ? "refund_pending" : "paid",
+              refundedAt: refundStatus === "refunded" ? now : null,
+              refundAmount: refundEligible ? booking.amount ?? 0 : 0,
               updatedAt: now,
-            });
+            }, { merge: true });
+          }
+          if (booking.proofId && booking.status === "awaiting_verification") {
+            tx.set(db.collection("paymentProofs").doc(booking.proofId), { status: "withdrawn", updatedAt: now }, { merge: true });
           }
 
-          if (booking.paymentId && booking.status !== "pending_payment") {
-            tx.update(db.collection("payments").doc(booking.paymentId), {
-              status: "refunded",
-              updatedAt: now,
-              adminNote: "Cancelled by user/therapist — manual reconciliation required.",
-            });
-          }
-
-          // Notify patient if therapist or admin cancelled
-          if (decoded.uid !== booking.patientUid) {
-            tx.set(db.collection("notifications").doc(), {
-              ...notificationPayload(booking.patientUid, "booking.cancelled"),
-              createdAt: now,
-            });
-          }
-
-          // Notify therapist if patient cancelled
-          if (decoded.uid !== booking.therapistId && booking.therapistId) {
-            tx.set(db.collection("notifications").doc(), {
-              ...notificationPayload(booking.therapistId, "booking.cancelled"),
-              createdAt: now,
-            });
-          }
+          const notify = (uid: string, kind: "booking.cancelled" | "payment.refunded") =>
+            tx.set(db.collection("notifications").doc(), { ...notificationPayload(uid, kind), bookingId, createdAt: now });
+          if (!isPatient) notify(booking.patientUid, "booking.cancelled");
+          if (!isTherapist && booking.therapistId) notify(booking.therapistId, "booking.cancelled");
+          if (refundStatus === "refunded") notify(booking.patientUid, "payment.refunded");
 
           tx.set(db.collection("adminLogs").doc(), {
-            kind: "system",
-            payload: { action: "booking_cancelled", bookingId, by: decoded.uid, reason: reason ?? null },
+            kind: refundStatus === "refunded" || refundStatus === "refund_pending" ? "refund" : "system",
+            payload: { action: "booking_cancelled", bookingId, by: decoded.uid, cancelledBy, reason, refundStatus, provider },
             at: now, createdAt: now,
           });
         });
 
-        return Response.json({ ok: true });
+        return Response.json({ ok: true, refundStatus });
       },
     },
   },

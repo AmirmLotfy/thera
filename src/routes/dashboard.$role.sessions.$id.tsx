@@ -8,6 +8,9 @@ import * as React from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { Loader2, Mic, MicOff, PhoneOff, FileText, Video, VideoOff, Check } from "lucide-react";
 import type { DailyCall, DailyEventObjectAppMessage } from "@daily-co/daily-js";
+import { db, isFirebaseConfigured } from "@/lib/firebase";
+import { doc, getDoc } from "firebase/firestore";
+import { CHILD_CONCERNS, GOALS, PRIOR_THERAPY, SPECIALTY_OPTIONS, TEEN_CONCERNS, label } from "@/lib/onboarding/options";
 
 export const Route = createFileRoute("/dashboard/$role/sessions/$id")({
   head: () => ({ meta: [{ title: "Session room — Thera" }] }),
@@ -167,6 +170,8 @@ function SessionRoom() {
             ) : null}
           </motion.div>
         ) : null}
+
+        {phase === "idle" && effectiveRole === "therapist" ? <PatientIntake sessionId={id} ar={locale === "ar"} /> : null}
 
         {(phase === "connecting" || phase === "live") ? (
           <div className="mt-6 grid gap-4 lg:grid-cols-[1fr_340px]">
@@ -339,6 +344,44 @@ function SummaryCard({ title, body }: { title: string; body: string }) {
     <div className="rounded-2xl border border-border/70 bg-cream p-4">
       <p className="text-xs font-semibold uppercase tracking-wider text-ink-muted">{title}</p>
       <p className="mt-1 text-sm leading-relaxed">{body}</p>
+    </div>
+  );
+}
+
+type IntakeSummary = {
+  concerns?: string[]; goals?: string[]; priorTherapy?: string | null; sessionLanguage?: string | null;
+  phq2?: number | null; gad2?: number | null; safetyConcern?: boolean;
+};
+
+/** Therapist-only: the patient's onboarding answers, to prepare for the first session. */
+function PatientIntake({ sessionId, ar }: { sessionId: string; ar: boolean }) {
+  const [data, setData] = React.useState<{ intake: IntakeSummary | null; patientName?: string | null; childName?: string | null } | null>(null);
+  React.useEffect(() => {
+    if (!isFirebaseConfigured || !db) return;
+    getDoc(doc(db, "sessions", sessionId))
+      .then((s) => s.exists() && setData({ intake: (s.data().intakeSummary as IntakeSummary) ?? null, patientName: s.data().patientName, childName: s.data().childName }))
+      .catch(() => {});
+  }, [sessionId]);
+  if (!data?.intake) return null;
+  const i = data.intake;
+  const all = [...SPECIALTY_OPTIONS, ...CHILD_CONCERNS, ...TEEN_CONCERNS];
+  const level = (n: number | null | undefined) => n == null ? "—" : n >= 3 ? (ar ? `${n}/6 · مرتفع` : `${n}/6 · elevated`) : `${n}/6`;
+  return (
+    <div className="mt-6 rounded-3xl border border-border/70 bg-card p-6 shadow-soft">
+      <p className="text-xs font-semibold uppercase tracking-wider text-ink-muted">{ar ? "قبل الجلسة" : "Before the session"}</p>
+      <p className="mt-1 font-display text-2xl">{data.childName ?? data.patientName ?? (ar ? "المريض" : "Patient")}</p>
+      {i.safetyConcern && (
+        <p className="mt-3 rounded-xl bg-destructive/10 px-3 py-2 text-sm text-destructive">
+          {ar ? "أشار المريض خلال التسجيل إلى أفكار عن إيذاء النفس. يُرجى تقييم السلامة في بداية الجلسة." : "During sign-up the patient reported recent thoughts of self-harm. Please assess safety early in the session."}
+        </p>
+      )}
+      <dl className="mt-4 grid gap-4 text-sm sm:grid-cols-2">
+        <div><dt className="text-xs text-ink-muted">{ar ? "المواضيع" : "Topics"}</dt><dd className="mt-1">{(i.concerns ?? []).map((c) => label(all, c, ar)).join(" · ") || "—"}</dd></div>
+        <div><dt className="text-xs text-ink-muted">{ar ? "الأهداف" : "Goals"}</dt><dd className="mt-1">{(i.goals ?? []).map((g) => label(GOALS, g, ar)).join(" · ") || "—"}</dd></div>
+        <div><dt className="text-xs text-ink-muted">{ar ? "علاج سابق" : "Prior therapy"}</dt><dd className="mt-1">{i.priorTherapy ? label(PRIOR_THERAPY, i.priorTherapy, ar) : "—"}</dd></div>
+        <div><dt className="text-xs text-ink-muted">PHQ-2 / GAD-2</dt><dd className="mt-1">{level(i.phq2)} · {level(i.gad2)}</dd></div>
+      </dl>
+      <p className="mt-4 text-[11px] text-ink-muted">{ar ? "فحص قصير غير تشخيصي يملؤه المريض بنفسه." : "Short, self-reported, non-diagnostic screen."}</p>
     </div>
   );
 }

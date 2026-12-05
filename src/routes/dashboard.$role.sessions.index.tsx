@@ -89,7 +89,9 @@ function TherapistSessionsIndexPage() {
                   <div className="min-w-0">
                     <p className="font-semibold">{fmt.format(new Date(s.startsAt))}</p>
                     <p className="text-xs text-ink-muted">
-                      {t.dash.clientLabel} · <span className="font-mono">{s.patientUid.slice(0, 10)}…</span>
+                      {t.dash.clientLabel} · {s.childName
+                        ? `${s.childName}${s.patientName ? ` (${s.patientName})` : ""}`
+                        : s.patientName ?? <span className="font-mono">{s.patientUid.slice(0, 8)}…</span>}
                     </p>
                   </div>
                 </div>

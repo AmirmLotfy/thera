@@ -97,14 +97,30 @@ export function useTherapistSlots(therapistId: string | undefined | null, lookah
   });
 }
 
+/** Ask the server to top up a therapist's generated slots (fire-and-forget, once per page). */
+const ensured = new Set<string>();
+export function ensureTherapistSlots(therapistId: string) {
+  if (typeof window === "undefined" || ensured.has(therapistId)) return;
+  ensured.add(therapistId);
+  void fetch("/api/availability/ensure", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ therapistId }),
+  }).catch(() => { ensured.delete(therapistId); });
+}
+
 /** Real-time open slots for booking UI. */
-export function useTherapistSlotsLive(therapistId: string | undefined | null, lookaheadDays = 14) {
-  const demo = therapistId ? demoSlotsFor(therapistId) : [];
-  // Round to start of the current hour to prevent queryKey from changing on every single render.
-  // This completely resolves the infinite reloading / flashing loop on the book route.
+export function useTherapistSlotsLive(therapistId: string | undefined | null, lookaheadDays = 28) {
+  const demo = React.useMemo(() => (therapistId ? demoSlotsFor(therapistId) : []), [therapistId]);
+  // Round to the current hour so the query key is stable between renders.
   const now = new Date();
-  now.setMinutes(0, 0, 0, 0);
+  now.setMinutes(0, 0, 0);
   const minStartsAt = now.toISOString();
+  const maxStartsAt = new Date(now.getTime() + lookaheadDays * 86400_000).toISOString();
+
+  React.useEffect(() => {
+    if (therapistId && isFirebaseConfigured) ensureTherapistSlots(therapistId);
+  }, [therapistId]);
 
   const live = useFirestoreLive<AvailabilitySlot>({
     queryKey: ["therapistSlotsLive", therapistId, lookaheadDays, minStartsAt],
@@ -113,7 +129,10 @@ export function useTherapistSlotsLive(therapistId: string | undefined | null, lo
       ? [
           where("therapistId", "==", therapistId),
           where("status", "==", "open"),
-          limit(150),
+          where("startsAt", ">=", minStartsAt),
+          where("startsAt", "<=", maxStartsAt),
+          orderBy("startsAt", "asc"),
+          limit(300),
         ]
       : [],
     mapDoc: (id, data) => ({ ...(data as AvailabilitySlot), id }),
@@ -121,14 +140,13 @@ export function useTherapistSlotsLive(therapistId: string | undefined | null, lo
     fallback: demo,
   });
 
-  const sortedAndFilteredData = React.useMemo(() => {
-    if (!live.data) return [];
-    return [...live.data]
-      .filter((s) => s.startsAt >= minStartsAt)
-      .sort((a, b) => a.startsAt.localeCompare(b.startsAt));
-  }, [live.data, minStartsAt]);
+  // Hide slots that start within the next few minutes while the page is open.
+  const data = React.useMemo(
+    () => live.data.filter((s) => new Date(s.startsAt).getTime() > Date.now() + 5 * 60_000),
+    [live.data],
+  );
 
   if (!therapistId) return { data: [] as AvailabilitySlot[], loading: false, error: null };
   if (!isFirebaseConfigured || !db) return { data: demo, loading: false, error: null };
-  return { ...live, data: sortedAndFilteredData };
+  return { ...live, data };
 }

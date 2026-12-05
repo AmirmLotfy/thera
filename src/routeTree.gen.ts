@@ -50,6 +50,7 @@ import { Route as DashboardAdminPaymentsRouteImport } from './routes/dashboard.a
 import { Route as DashboardAdminContentRouteImport } from './routes/dashboard.admin.content'
 import { Route as DashboardAdminAnalyticsRouteImport } from './routes/dashboard.admin.analytics'
 import { Route as DashboardAdminAiLogsRouteImport } from './routes/dashboard.admin.ai-logs'
+import { Route as DashboardRoleVoiceRouteImport } from './routes/dashboard.$role.voice'
 import { Route as DashboardRoleVibeRouteImport } from './routes/dashboard.$role.vibe'
 import { Route as DashboardRoleReportsRouteImport } from './routes/dashboard.$role.reports'
 import { Route as DashboardRoleProfileRouteImport } from './routes/dashboard.$role.profile'
@@ -64,16 +65,24 @@ import { Route as DashboardRoleBookingsRouteImport } from './routes/dashboard.$r
 import { Route as DashboardRoleAvailabilityRouteImport } from './routes/dashboard.$role.availability'
 import { Route as DashboardRoleApprovalsRouteImport } from './routes/dashboard.$role.approvals'
 import { Route as DashboardRoleAchievementsRouteImport } from './routes/dashboard.$role.achievements'
+import { Route as ApiUploadsCreateRouteImport } from './routes/api/uploads/create'
+import { Route as ApiUploadsIdRouteImport } from './routes/api/uploads/$id'
 import { Route as ApiReportsCreateRouteImport } from './routes/api/reports/create'
 import { Route as ApiPolarWebhookRouteImport } from './routes/api/polar/webhook'
+import { Route as ApiPolarVerifyRouteImport } from './routes/api/polar/verify'
 import { Route as ApiPolarCheckoutRouteImport } from './routes/api/polar/checkout'
+import { Route as ApiPaymentsSandboxRouteImport } from './routes/api/payments/sandbox'
 import { Route as ApiInstapayProofRouteImport } from './routes/api/instapay/proof'
+import { Route as ApiCronDailyRouteImport } from './routes/api/cron/daily'
 import { Route as ApiCareMessagesRouteImport } from './routes/api/care/messages'
 import { Route as ApiBookingLockRouteImport } from './routes/api/booking/lock'
 import { Route as ApiBookingInstantRouteImport } from './routes/api/booking/instant'
 import { Route as ApiBookingCancelRouteImport } from './routes/api/booking/cancel'
+import { Route as ApiAvailabilitySyncRouteImport } from './routes/api/availability/sync'
+import { Route as ApiAvailabilityEnsureRouteImport } from './routes/api/availability/ensure'
 import { Route as ApiAiTranscribeRouteImport } from './routes/api/ai/transcribe'
 import { Route as ApiAiSummarizeRouteImport } from './routes/api/ai/summarize'
+import { Route as ApiAiLiveTokenRouteImport } from './routes/api/ai/live-token'
 import { Route as ApiAiIntakeRouteImport } from './routes/api/ai/intake'
 import { Route as ApiAiCrisisCheckRouteImport } from './routes/api/ai/crisis-check'
 import { Route as ApiAiChatRouteImport } from './routes/api/ai/chat'
@@ -86,6 +95,7 @@ import { Route as ApiSessionsIdTokenRouteImport } from './routes/api/sessions.$i
 import { Route as ApiSessionsIdEndRouteImport } from './routes/api/sessions.$id.end'
 import { Route as ApiCareThreadsOpenRouteImport } from './routes/api/care/threads/open'
 import { Route as ApiAdminUsersStatusRouteImport } from './routes/api/admin/users.status'
+import { Route as ApiAdminPaymentsRefundRouteImport } from './routes/api/admin/payments.refund'
 import { Route as ApiAdminInstapayVerifyRouteImport } from './routes/api/admin/instapay.verify'
 
 const TherapistsRoute = TherapistsRouteImport.update({
@@ -293,6 +303,11 @@ const DashboardAdminAiLogsRoute = DashboardAdminAiLogsRouteImport.update({
   path: '/ai-logs',
   getParentRoute: () => DashboardAdminRoute,
 } as any)
+const DashboardRoleVoiceRoute = DashboardRoleVoiceRouteImport.update({
+  id: '/voice',
+  path: '/voice',
+  getParentRoute: () => DashboardRoleRoute,
+} as any)
 const DashboardRoleVibeRoute = DashboardRoleVibeRouteImport.update({
   id: '/vibe',
   path: '/vibe',
@@ -366,6 +381,16 @@ const DashboardRoleAchievementsRoute =
     path: '/achievements',
     getParentRoute: () => DashboardRoleRoute,
   } as any)
+const ApiUploadsCreateRoute = ApiUploadsCreateRouteImport.update({
+  id: '/api/uploads/create',
+  path: '/api/uploads/create',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiUploadsIdRoute = ApiUploadsIdRouteImport.update({
+  id: '/api/uploads/$id',
+  path: '/api/uploads/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiReportsCreateRoute = ApiReportsCreateRouteImport.update({
   id: '/api/reports/create',
   path: '/api/reports/create',
@@ -376,14 +401,29 @@ const ApiPolarWebhookRoute = ApiPolarWebhookRouteImport.update({
   path: '/api/polar/webhook',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPolarVerifyRoute = ApiPolarVerifyRouteImport.update({
+  id: '/api/polar/verify',
+  path: '/api/polar/verify',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPolarCheckoutRoute = ApiPolarCheckoutRouteImport.update({
   id: '/api/polar/checkout',
   path: '/api/polar/checkout',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPaymentsSandboxRoute = ApiPaymentsSandboxRouteImport.update({
+  id: '/api/payments/sandbox',
+  path: '/api/payments/sandbox',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiInstapayProofRoute = ApiInstapayProofRouteImport.update({
   id: '/api/instapay/proof',
   path: '/api/instapay/proof',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiCronDailyRoute = ApiCronDailyRouteImport.update({
+  id: '/api/cron/daily',
+  path: '/api/cron/daily',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiCareMessagesRoute = ApiCareMessagesRouteImport.update({
@@ -406,6 +446,16 @@ const ApiBookingCancelRoute = ApiBookingCancelRouteImport.update({
   path: '/api/booking/cancel',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiAvailabilitySyncRoute = ApiAvailabilitySyncRouteImport.update({
+  id: '/api/availability/sync',
+  path: '/api/availability/sync',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAvailabilityEnsureRoute = ApiAvailabilityEnsureRouteImport.update({
+  id: '/api/availability/ensure',
+  path: '/api/availability/ensure',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiAiTranscribeRoute = ApiAiTranscribeRouteImport.update({
   id: '/api/ai/transcribe',
   path: '/api/ai/transcribe',
@@ -414,6 +464,11 @@ const ApiAiTranscribeRoute = ApiAiTranscribeRouteImport.update({
 const ApiAiSummarizeRoute = ApiAiSummarizeRouteImport.update({
   id: '/api/ai/summarize',
   path: '/api/ai/summarize',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAiLiveTokenRoute = ApiAiLiveTokenRouteImport.update({
+  id: '/api/ai/live-token',
+  path: '/api/ai/live-token',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiAiIntakeRoute = ApiAiIntakeRouteImport.update({
@@ -479,6 +534,11 @@ const ApiAdminUsersStatusRoute = ApiAdminUsersStatusRouteImport.update({
   path: '/api/admin/users/status',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiAdminPaymentsRefundRoute = ApiAdminPaymentsRefundRouteImport.update({
+  id: '/api/admin/payments/refund',
+  path: '/api/admin/payments/refund',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiAdminInstapayVerifyRoute = ApiAdminInstapayVerifyRouteImport.update({
   id: '/api/admin/instapay/verify',
   path: '/api/admin/instapay/verify',
@@ -523,16 +583,24 @@ export interface FileRoutesByFullPath {
   '/api/ai/chat': typeof ApiAiChatRoute
   '/api/ai/crisis-check': typeof ApiAiCrisisCheckRoute
   '/api/ai/intake': typeof ApiAiIntakeRoute
+  '/api/ai/live-token': typeof ApiAiLiveTokenRoute
   '/api/ai/summarize': typeof ApiAiSummarizeRoute
   '/api/ai/transcribe': typeof ApiAiTranscribeRoute
+  '/api/availability/ensure': typeof ApiAvailabilityEnsureRoute
+  '/api/availability/sync': typeof ApiAvailabilitySyncRoute
   '/api/booking/cancel': typeof ApiBookingCancelRoute
   '/api/booking/instant': typeof ApiBookingInstantRoute
   '/api/booking/lock': typeof ApiBookingLockRoute
   '/api/care/messages': typeof ApiCareMessagesRoute
+  '/api/cron/daily': typeof ApiCronDailyRoute
   '/api/instapay/proof': typeof ApiInstapayProofRoute
+  '/api/payments/sandbox': typeof ApiPaymentsSandboxRoute
   '/api/polar/checkout': typeof ApiPolarCheckoutRoute
+  '/api/polar/verify': typeof ApiPolarVerifyRoute
   '/api/polar/webhook': typeof ApiPolarWebhookRoute
   '/api/reports/create': typeof ApiReportsCreateRoute
+  '/api/uploads/$id': typeof ApiUploadsIdRoute
+  '/api/uploads/create': typeof ApiUploadsCreateRoute
   '/dashboard/$role/achievements': typeof DashboardRoleAchievementsRoute
   '/dashboard/$role/approvals': typeof DashboardRoleApprovalsRoute
   '/dashboard/$role/availability': typeof DashboardRoleAvailabilityRoute
@@ -547,6 +615,7 @@ export interface FileRoutesByFullPath {
   '/dashboard/$role/profile': typeof DashboardRoleProfileRoute
   '/dashboard/$role/reports': typeof DashboardRoleReportsRoute
   '/dashboard/$role/vibe': typeof DashboardRoleVibeRoute
+  '/dashboard/$role/voice': typeof DashboardRoleVoiceRoute
   '/dashboard/admin/ai-logs': typeof DashboardAdminAiLogsRoute
   '/dashboard/admin/analytics': typeof DashboardAdminAnalyticsRoute
   '/dashboard/admin/content': typeof DashboardAdminContentRoute
@@ -556,6 +625,7 @@ export interface FileRoutesByFullPath {
   '/dashboard/admin/users': typeof DashboardAdminUsersRoute
   '/dashboard/$role/': typeof DashboardRoleIndexRoute
   '/api/admin/instapay/verify': typeof ApiAdminInstapayVerifyRoute
+  '/api/admin/payments/refund': typeof ApiAdminPaymentsRefundRoute
   '/api/admin/users/status': typeof ApiAdminUsersStatusRoute
   '/api/care/threads/open': typeof ApiCareThreadsOpenRoute
   '/api/sessions/$id/end': typeof ApiSessionsIdEndRoute
@@ -600,16 +670,24 @@ export interface FileRoutesByTo {
   '/api/ai/chat': typeof ApiAiChatRoute
   '/api/ai/crisis-check': typeof ApiAiCrisisCheckRoute
   '/api/ai/intake': typeof ApiAiIntakeRoute
+  '/api/ai/live-token': typeof ApiAiLiveTokenRoute
   '/api/ai/summarize': typeof ApiAiSummarizeRoute
   '/api/ai/transcribe': typeof ApiAiTranscribeRoute
+  '/api/availability/ensure': typeof ApiAvailabilityEnsureRoute
+  '/api/availability/sync': typeof ApiAvailabilitySyncRoute
   '/api/booking/cancel': typeof ApiBookingCancelRoute
   '/api/booking/instant': typeof ApiBookingInstantRoute
   '/api/booking/lock': typeof ApiBookingLockRoute
   '/api/care/messages': typeof ApiCareMessagesRoute
+  '/api/cron/daily': typeof ApiCronDailyRoute
   '/api/instapay/proof': typeof ApiInstapayProofRoute
+  '/api/payments/sandbox': typeof ApiPaymentsSandboxRoute
   '/api/polar/checkout': typeof ApiPolarCheckoutRoute
+  '/api/polar/verify': typeof ApiPolarVerifyRoute
   '/api/polar/webhook': typeof ApiPolarWebhookRoute
   '/api/reports/create': typeof ApiReportsCreateRoute
+  '/api/uploads/$id': typeof ApiUploadsIdRoute
+  '/api/uploads/create': typeof ApiUploadsCreateRoute
   '/dashboard/$role/achievements': typeof DashboardRoleAchievementsRoute
   '/dashboard/$role/approvals': typeof DashboardRoleApprovalsRoute
   '/dashboard/$role/availability': typeof DashboardRoleAvailabilityRoute
@@ -624,6 +702,7 @@ export interface FileRoutesByTo {
   '/dashboard/$role/profile': typeof DashboardRoleProfileRoute
   '/dashboard/$role/reports': typeof DashboardRoleReportsRoute
   '/dashboard/$role/vibe': typeof DashboardRoleVibeRoute
+  '/dashboard/$role/voice': typeof DashboardRoleVoiceRoute
   '/dashboard/admin/ai-logs': typeof DashboardAdminAiLogsRoute
   '/dashboard/admin/analytics': typeof DashboardAdminAnalyticsRoute
   '/dashboard/admin/content': typeof DashboardAdminContentRoute
@@ -633,6 +712,7 @@ export interface FileRoutesByTo {
   '/dashboard/admin/users': typeof DashboardAdminUsersRoute
   '/dashboard/$role': typeof DashboardRoleIndexRoute
   '/api/admin/instapay/verify': typeof ApiAdminInstapayVerifyRoute
+  '/api/admin/payments/refund': typeof ApiAdminPaymentsRefundRoute
   '/api/admin/users/status': typeof ApiAdminUsersStatusRoute
   '/api/care/threads/open': typeof ApiCareThreadsOpenRoute
   '/api/sessions/$id/end': typeof ApiSessionsIdEndRoute
@@ -681,16 +761,24 @@ export interface FileRoutesById {
   '/api/ai/chat': typeof ApiAiChatRoute
   '/api/ai/crisis-check': typeof ApiAiCrisisCheckRoute
   '/api/ai/intake': typeof ApiAiIntakeRoute
+  '/api/ai/live-token': typeof ApiAiLiveTokenRoute
   '/api/ai/summarize': typeof ApiAiSummarizeRoute
   '/api/ai/transcribe': typeof ApiAiTranscribeRoute
+  '/api/availability/ensure': typeof ApiAvailabilityEnsureRoute
+  '/api/availability/sync': typeof ApiAvailabilitySyncRoute
   '/api/booking/cancel': typeof ApiBookingCancelRoute
   '/api/booking/instant': typeof ApiBookingInstantRoute
   '/api/booking/lock': typeof ApiBookingLockRoute
   '/api/care/messages': typeof ApiCareMessagesRoute
+  '/api/cron/daily': typeof ApiCronDailyRoute
   '/api/instapay/proof': typeof ApiInstapayProofRoute
+  '/api/payments/sandbox': typeof ApiPaymentsSandboxRoute
   '/api/polar/checkout': typeof ApiPolarCheckoutRoute
+  '/api/polar/verify': typeof ApiPolarVerifyRoute
   '/api/polar/webhook': typeof ApiPolarWebhookRoute
   '/api/reports/create': typeof ApiReportsCreateRoute
+  '/api/uploads/$id': typeof ApiUploadsIdRoute
+  '/api/uploads/create': typeof ApiUploadsCreateRoute
   '/dashboard/$role/achievements': typeof DashboardRoleAchievementsRoute
   '/dashboard/$role/approvals': typeof DashboardRoleApprovalsRoute
   '/dashboard/$role/availability': typeof DashboardRoleAvailabilityRoute
@@ -705,6 +793,7 @@ export interface FileRoutesById {
   '/dashboard/$role/profile': typeof DashboardRoleProfileRoute
   '/dashboard/$role/reports': typeof DashboardRoleReportsRoute
   '/dashboard/$role/vibe': typeof DashboardRoleVibeRoute
+  '/dashboard/$role/voice': typeof DashboardRoleVoiceRoute
   '/dashboard/admin/ai-logs': typeof DashboardAdminAiLogsRoute
   '/dashboard/admin/analytics': typeof DashboardAdminAnalyticsRoute
   '/dashboard/admin/content': typeof DashboardAdminContentRoute
@@ -714,6 +803,7 @@ export interface FileRoutesById {
   '/dashboard/admin/users': typeof DashboardAdminUsersRoute
   '/dashboard/$role/': typeof DashboardRoleIndexRoute
   '/api/admin/instapay/verify': typeof ApiAdminInstapayVerifyRoute
+  '/api/admin/payments/refund': typeof ApiAdminPaymentsRefundRoute
   '/api/admin/users/status': typeof ApiAdminUsersStatusRoute
   '/api/care/threads/open': typeof ApiCareThreadsOpenRoute
   '/api/sessions/$id/end': typeof ApiSessionsIdEndRoute
@@ -763,16 +853,24 @@ export interface FileRouteTypes {
     | '/api/ai/chat'
     | '/api/ai/crisis-check'
     | '/api/ai/intake'
+    | '/api/ai/live-token'
     | '/api/ai/summarize'
     | '/api/ai/transcribe'
+    | '/api/availability/ensure'
+    | '/api/availability/sync'
     | '/api/booking/cancel'
     | '/api/booking/instant'
     | '/api/booking/lock'
     | '/api/care/messages'
+    | '/api/cron/daily'
     | '/api/instapay/proof'
+    | '/api/payments/sandbox'
     | '/api/polar/checkout'
+    | '/api/polar/verify'
     | '/api/polar/webhook'
     | '/api/reports/create'
+    | '/api/uploads/$id'
+    | '/api/uploads/create'
     | '/dashboard/$role/achievements'
     | '/dashboard/$role/approvals'
     | '/dashboard/$role/availability'
@@ -787,6 +885,7 @@ export interface FileRouteTypes {
     | '/dashboard/$role/profile'
     | '/dashboard/$role/reports'
     | '/dashboard/$role/vibe'
+    | '/dashboard/$role/voice'
     | '/dashboard/admin/ai-logs'
     | '/dashboard/admin/analytics'
     | '/dashboard/admin/content'
@@ -796,6 +895,7 @@ export interface FileRouteTypes {
     | '/dashboard/admin/users'
     | '/dashboard/$role/'
     | '/api/admin/instapay/verify'
+    | '/api/admin/payments/refund'
     | '/api/admin/users/status'
     | '/api/care/threads/open'
     | '/api/sessions/$id/end'
@@ -840,16 +940,24 @@ export interface FileRouteTypes {
     | '/api/ai/chat'
     | '/api/ai/crisis-check'
     | '/api/ai/intake'
+    | '/api/ai/live-token'
     | '/api/ai/summarize'
     | '/api/ai/transcribe'
+    | '/api/availability/ensure'
+    | '/api/availability/sync'
     | '/api/booking/cancel'
     | '/api/booking/instant'
     | '/api/booking/lock'
     | '/api/care/messages'
+    | '/api/cron/daily'
     | '/api/instapay/proof'
+    | '/api/payments/sandbox'
     | '/api/polar/checkout'
+    | '/api/polar/verify'
     | '/api/polar/webhook'
     | '/api/reports/create'
+    | '/api/uploads/$id'
+    | '/api/uploads/create'
     | '/dashboard/$role/achievements'
     | '/dashboard/$role/approvals'
     | '/dashboard/$role/availability'
@@ -864,6 +972,7 @@ export interface FileRouteTypes {
     | '/dashboard/$role/profile'
     | '/dashboard/$role/reports'
     | '/dashboard/$role/vibe'
+    | '/dashboard/$role/voice'
     | '/dashboard/admin/ai-logs'
     | '/dashboard/admin/analytics'
     | '/dashboard/admin/content'
@@ -873,6 +982,7 @@ export interface FileRouteTypes {
     | '/dashboard/admin/users'
     | '/dashboard/$role'
     | '/api/admin/instapay/verify'
+    | '/api/admin/payments/refund'
     | '/api/admin/users/status'
     | '/api/care/threads/open'
     | '/api/sessions/$id/end'
@@ -920,16 +1030,24 @@ export interface FileRouteTypes {
     | '/api/ai/chat'
     | '/api/ai/crisis-check'
     | '/api/ai/intake'
+    | '/api/ai/live-token'
     | '/api/ai/summarize'
     | '/api/ai/transcribe'
+    | '/api/availability/ensure'
+    | '/api/availability/sync'
     | '/api/booking/cancel'
     | '/api/booking/instant'
     | '/api/booking/lock'
     | '/api/care/messages'
+    | '/api/cron/daily'
     | '/api/instapay/proof'
+    | '/api/payments/sandbox'
     | '/api/polar/checkout'
+    | '/api/polar/verify'
     | '/api/polar/webhook'
     | '/api/reports/create'
+    | '/api/uploads/$id'
+    | '/api/uploads/create'
     | '/dashboard/$role/achievements'
     | '/dashboard/$role/approvals'
     | '/dashboard/$role/availability'
@@ -944,6 +1062,7 @@ export interface FileRouteTypes {
     | '/dashboard/$role/profile'
     | '/dashboard/$role/reports'
     | '/dashboard/$role/vibe'
+    | '/dashboard/$role/voice'
     | '/dashboard/admin/ai-logs'
     | '/dashboard/admin/analytics'
     | '/dashboard/admin/content'
@@ -953,6 +1072,7 @@ export interface FileRouteTypes {
     | '/dashboard/admin/users'
     | '/dashboard/$role/'
     | '/api/admin/instapay/verify'
+    | '/api/admin/payments/refund'
     | '/api/admin/users/status'
     | '/api/care/threads/open'
     | '/api/sessions/$id/end'
@@ -990,17 +1110,26 @@ export interface RootRouteChildren {
   ApiAiChatRoute: typeof ApiAiChatRoute
   ApiAiCrisisCheckRoute: typeof ApiAiCrisisCheckRoute
   ApiAiIntakeRoute: typeof ApiAiIntakeRoute
+  ApiAiLiveTokenRoute: typeof ApiAiLiveTokenRoute
   ApiAiSummarizeRoute: typeof ApiAiSummarizeRoute
   ApiAiTranscribeRoute: typeof ApiAiTranscribeRoute
+  ApiAvailabilityEnsureRoute: typeof ApiAvailabilityEnsureRoute
+  ApiAvailabilitySyncRoute: typeof ApiAvailabilitySyncRoute
   ApiBookingCancelRoute: typeof ApiBookingCancelRoute
   ApiBookingInstantRoute: typeof ApiBookingInstantRoute
   ApiBookingLockRoute: typeof ApiBookingLockRoute
   ApiCareMessagesRoute: typeof ApiCareMessagesRoute
+  ApiCronDailyRoute: typeof ApiCronDailyRoute
   ApiInstapayProofRoute: typeof ApiInstapayProofRoute
+  ApiPaymentsSandboxRoute: typeof ApiPaymentsSandboxRoute
   ApiPolarCheckoutRoute: typeof ApiPolarCheckoutRoute
+  ApiPolarVerifyRoute: typeof ApiPolarVerifyRoute
   ApiPolarWebhookRoute: typeof ApiPolarWebhookRoute
   ApiReportsCreateRoute: typeof ApiReportsCreateRoute
+  ApiUploadsIdRoute: typeof ApiUploadsIdRoute
+  ApiUploadsCreateRoute: typeof ApiUploadsCreateRoute
   ApiAdminInstapayVerifyRoute: typeof ApiAdminInstapayVerifyRoute
+  ApiAdminPaymentsRefundRoute: typeof ApiAdminPaymentsRefundRoute
   ApiAdminUsersStatusRoute: typeof ApiAdminUsersStatusRoute
   ApiCareThreadsOpenRoute: typeof ApiCareThreadsOpenRoute
   ApiSessionsIdEndRoute: typeof ApiSessionsIdEndRoute
@@ -1296,6 +1425,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DashboardAdminAiLogsRouteImport
       parentRoute: typeof DashboardAdminRoute
     }
+    '/dashboard/$role/voice': {
+      id: '/dashboard/$role/voice'
+      path: '/voice'
+      fullPath: '/dashboard/$role/voice'
+      preLoaderRoute: typeof DashboardRoleVoiceRouteImport
+      parentRoute: typeof DashboardRoleRoute
+    }
     '/dashboard/$role/vibe': {
       id: '/dashboard/$role/vibe'
       path: '/vibe'
@@ -1394,6 +1530,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DashboardRoleAchievementsRouteImport
       parentRoute: typeof DashboardRoleRoute
     }
+    '/api/uploads/create': {
+      id: '/api/uploads/create'
+      path: '/api/uploads/create'
+      fullPath: '/api/uploads/create'
+      preLoaderRoute: typeof ApiUploadsCreateRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/uploads/$id': {
+      id: '/api/uploads/$id'
+      path: '/api/uploads/$id'
+      fullPath: '/api/uploads/$id'
+      preLoaderRoute: typeof ApiUploadsIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/reports/create': {
       id: '/api/reports/create'
       path: '/api/reports/create'
@@ -1408,6 +1558,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPolarWebhookRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/polar/verify': {
+      id: '/api/polar/verify'
+      path: '/api/polar/verify'
+      fullPath: '/api/polar/verify'
+      preLoaderRoute: typeof ApiPolarVerifyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/polar/checkout': {
       id: '/api/polar/checkout'
       path: '/api/polar/checkout'
@@ -1415,11 +1572,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPolarCheckoutRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/payments/sandbox': {
+      id: '/api/payments/sandbox'
+      path: '/api/payments/sandbox'
+      fullPath: '/api/payments/sandbox'
+      preLoaderRoute: typeof ApiPaymentsSandboxRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/instapay/proof': {
       id: '/api/instapay/proof'
       path: '/api/instapay/proof'
       fullPath: '/api/instapay/proof'
       preLoaderRoute: typeof ApiInstapayProofRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/cron/daily': {
+      id: '/api/cron/daily'
+      path: '/api/cron/daily'
+      fullPath: '/api/cron/daily'
+      preLoaderRoute: typeof ApiCronDailyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/care/messages': {
@@ -1450,6 +1621,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiBookingCancelRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/availability/sync': {
+      id: '/api/availability/sync'
+      path: '/api/availability/sync'
+      fullPath: '/api/availability/sync'
+      preLoaderRoute: typeof ApiAvailabilitySyncRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/availability/ensure': {
+      id: '/api/availability/ensure'
+      path: '/api/availability/ensure'
+      fullPath: '/api/availability/ensure'
+      preLoaderRoute: typeof ApiAvailabilityEnsureRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/ai/transcribe': {
       id: '/api/ai/transcribe'
       path: '/api/ai/transcribe'
@@ -1462,6 +1647,13 @@ declare module '@tanstack/react-router' {
       path: '/api/ai/summarize'
       fullPath: '/api/ai/summarize'
       preLoaderRoute: typeof ApiAiSummarizeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/ai/live-token': {
+      id: '/api/ai/live-token'
+      path: '/api/ai/live-token'
+      fullPath: '/api/ai/live-token'
+      preLoaderRoute: typeof ApiAiLiveTokenRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/ai/intake': {
@@ -1548,6 +1740,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiAdminUsersStatusRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/admin/payments/refund': {
+      id: '/api/admin/payments/refund'
+      path: '/api/admin/payments/refund'
+      fullPath: '/api/admin/payments/refund'
+      preLoaderRoute: typeof ApiAdminPaymentsRefundRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/admin/instapay/verify': {
       id: '/api/admin/instapay/verify'
       path: '/api/admin/instapay/verify'
@@ -1621,6 +1820,7 @@ interface DashboardRoleRouteChildren {
   DashboardRoleProfileRoute: typeof DashboardRoleProfileRoute
   DashboardRoleReportsRoute: typeof DashboardRoleReportsRoute
   DashboardRoleVibeRoute: typeof DashboardRoleVibeRoute
+  DashboardRoleVoiceRoute: typeof DashboardRoleVoiceRoute
   DashboardRoleIndexRoute: typeof DashboardRoleIndexRoute
   DashboardRoleInboxThreadIdRoute: typeof DashboardRoleInboxThreadIdRoute
   DashboardRoleSessionsIdRoute: typeof DashboardRoleSessionsIdRoute
@@ -1643,6 +1843,7 @@ const DashboardRoleRouteChildren: DashboardRoleRouteChildren = {
   DashboardRoleProfileRoute: DashboardRoleProfileRoute,
   DashboardRoleReportsRoute: DashboardRoleReportsRoute,
   DashboardRoleVibeRoute: DashboardRoleVibeRoute,
+  DashboardRoleVoiceRoute: DashboardRoleVoiceRoute,
   DashboardRoleIndexRoute: DashboardRoleIndexRoute,
   DashboardRoleInboxThreadIdRoute: DashboardRoleInboxThreadIdRoute,
   DashboardRoleSessionsIdRoute: DashboardRoleSessionsIdRoute,
@@ -1705,17 +1906,26 @@ const rootRouteChildren: RootRouteChildren = {
   ApiAiChatRoute: ApiAiChatRoute,
   ApiAiCrisisCheckRoute: ApiAiCrisisCheckRoute,
   ApiAiIntakeRoute: ApiAiIntakeRoute,
+  ApiAiLiveTokenRoute: ApiAiLiveTokenRoute,
   ApiAiSummarizeRoute: ApiAiSummarizeRoute,
   ApiAiTranscribeRoute: ApiAiTranscribeRoute,
+  ApiAvailabilityEnsureRoute: ApiAvailabilityEnsureRoute,
+  ApiAvailabilitySyncRoute: ApiAvailabilitySyncRoute,
   ApiBookingCancelRoute: ApiBookingCancelRoute,
   ApiBookingInstantRoute: ApiBookingInstantRoute,
   ApiBookingLockRoute: ApiBookingLockRoute,
   ApiCareMessagesRoute: ApiCareMessagesRoute,
+  ApiCronDailyRoute: ApiCronDailyRoute,
   ApiInstapayProofRoute: ApiInstapayProofRoute,
+  ApiPaymentsSandboxRoute: ApiPaymentsSandboxRoute,
   ApiPolarCheckoutRoute: ApiPolarCheckoutRoute,
+  ApiPolarVerifyRoute: ApiPolarVerifyRoute,
   ApiPolarWebhookRoute: ApiPolarWebhookRoute,
   ApiReportsCreateRoute: ApiReportsCreateRoute,
+  ApiUploadsIdRoute: ApiUploadsIdRoute,
+  ApiUploadsCreateRoute: ApiUploadsCreateRoute,
   ApiAdminInstapayVerifyRoute: ApiAdminInstapayVerifyRoute,
+  ApiAdminPaymentsRefundRoute: ApiAdminPaymentsRefundRoute,
   ApiAdminUsersStatusRoute: ApiAdminUsersStatusRoute,
   ApiCareThreadsOpenRoute: ApiCareThreadsOpenRoute,
   ApiSessionsIdEndRoute: ApiSessionsIdEndRoute,

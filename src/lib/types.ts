@@ -57,7 +57,9 @@ export interface TherapistDoc {
   bio: string;
   specialties: Specialty[];
   languages: Locale[];
-  pricePerSession: number;   // in minor units (e.g. piastres / cents)
+  pricePerSession: number;   // effective price per session, minor units (piastres / cents)
+  pricingMode?: "per_session" | "hourly";
+  hourlyRate?: number | null; // minor units per 60 minutes, when pricingMode = "hourly"
   currency: "EGP" | "USD" | "SAR" | "AED";
   format: Format;
   yearsExperience?: number;
@@ -69,6 +71,11 @@ export interface TherapistDoc {
   sessionMinutes?: number;   // typical length (default 50)
   instapay?: TherapistInstapay;
   availableNow?: boolean;
+  approaches?: string[];
+  ageGroups?: string[];
+  gender?: "female" | "male" | null;
+  licenseNumber?: string | null;
+  schedule?: import("@/lib/availability/schedule").TherapistSchedule;
   createdAt: unknown;
 }
 
@@ -94,7 +101,10 @@ export interface AvailabilitySlot {
   therapistId: string;
   startsAt: string;          // ISO
   endsAt: string;
-  status: "open" | "locked" | "booked";
+  status: "open" | "locked" | "booked" | "closed";
+  /** "weekly" = generated from the therapist's weekly hours; "manual" = added in the calendar. */
+  source?: "weekly" | "manual";
+  localDate?: string;
   lockedAt?: string | null;
   lockedBy?: string | null;
   bookingId?: string | null;
@@ -109,7 +119,7 @@ export interface Booking {
   childName?: string | null;
   status: "pending_payment" | "awaiting_verification" | "confirmed" | "completed" | "cancelled" | "refunded";
   paymentId?: string | null;
-  paymentProvider?: "polar" | "instapay" | "manual" | "mock";
+  paymentProvider?: "polar" | "instapay" | "manual" | "mock" | "sandbox";
   amount: number;
   currency: "EGP" | "USD" | "SAR" | "AED";
   notes?: string;
@@ -164,7 +174,7 @@ export interface PaymentDoc {
   id: string;
   bookingId: string;
   uid: string;
-  provider: "polar" | "instapay" | "manual";
+  provider: "polar" | "instapay" | "manual" | "sandbox" | "mock";
   amount: number;
   currency: "EGP" | "USD" | "SAR" | "AED";
   status: "pending" | "paid" | "failed" | "refunded";
@@ -186,6 +196,9 @@ export interface SessionDoc {
   roomUrl?: string;
   roomName?: string;
   status: "upcoming" | "live" | "ended" | "missed";
+  patientName?: string | null;
+  childName?: string | null;
+  startedAt?: unknown;
   createdAt: unknown;
 }
 

@@ -1,42 +1,42 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { adminDb, verifyIdToken } from "@/lib/firebase.server";
 import { Timestamp } from "firebase-admin/firestore";
-import { confirmBookingPayment } from "@/lib/booking/confirm.server";
+import { adminDb, verifyIdToken } from "@/lib/firebase.server";
+import { checkPayable } from "@/lib/payments/booking-guard.server";
+import { notificationPayload } from "@/lib/notifications/copy";
+import { rateLimit } from "@/lib/rate-limit.server";
 
-type Body = { bookingId: string; fileUrl?: string; reference?: string; note?: string };
+type Body = { bookingId: string; fileUrl?: string; uploadId?: string; reference?: string; note?: string };
 
+/**
+ * Patient submits an InstaPay transfer screenshot. The booking moves to
+ * `awaiting_verification` (slot stays held) and the therapist is notified to
+ * approve or reject it from their dashboard (/api/admin/instapay/verify).
+ */
 export const Route = createFileRoute("/api/instapay/proof")({
   server: {
     handlers: {
       POST: async ({ request }) => {
         const decoded = await verifyIdToken(request);
         if (!decoded) return new Response("Unauthorized", { status: 401 });
+        if (!rateLimit(`proof:${decoded.uid}`, 6, 60_000)) return Response.json({ error: "rate_limited" }, { status: 429 });
         let body: Body;
-        try {
-          body = (await request.json()) as Body;
-        } catch {
-          return new Response("Bad JSON", { status: 400 });
-        }
+        try { body = (await request.json()) as Body; } catch { return new Response("Bad JSON", { status: 400 }); }
         const db = adminDb();
         if (!db) return new Response("Firestore unavailable", { status: 500 });
-        const bookingRef = db.collection("bookings").doc(body.bookingId);
-        const snap = await bookingRef.get();
-        if (!snap.exists) return new Response("Booking not found", { status: 404 });
-        const booking = snap.data()!;
-        if (booking.patientUid !== decoded.uid) return new Response("Forbidden", { status: 403 });
 
-        if (booking.status === "confirmed") {
-          return Response.json({ ok: true, confirmed: true });
-        }
+        const fileUrl = typeof body.fileUrl === "string" && /^(\/api\/uploads\/|https:\/\/)/.test(body.fileUrl) ? body.fileUrl : null;
+        const reference = String(body.reference ?? "").trim().slice(0, 80) || null;
+        if (!fileUrl && !reference) return Response.json({ error: "proof-required" }, { status: 400 });
 
-        if (!["pending_payment", "awaiting_verification"].includes(booking.status as string)) {
-          return Response.json({ error: "Booking is not payable" }, { status: 409 });
-        }
+        const check = await checkPayable(db, body.bookingId, decoded.uid);
+        if (!check.ok) return Response.json({ error: check.error }, { status: check.status });
+        if (check.alreadyConfirmed) return Response.json({ ok: true, confirmed: true });
 
+        const booking = check.booking;
         const now = Timestamp.now();
         const proofRef = db.collection("paymentProofs").doc();
+        const paymentRef = db.collection("payments").doc();
 
-        // 1. Record the payment proof as auto-approved in Firestore
         await db.runTransaction(async (tx) => {
           tx.set(proofRef, {
             id: proofRef.id,
@@ -44,28 +44,43 @@ export const Route = createFileRoute("/api/instapay/proof")({
             therapistId: booking.therapistId,
             patientUid: decoded.uid,
             uid: decoded.uid,
-            fileUrl: body.fileUrl ?? null,
-            reference: body.reference ?? null,
-            note: body.note ?? null,
-            status: "approved",
+            fileUrl,
+            uploadId: body.uploadId ?? null,
+            reference,
+            note: String(body.note ?? "").slice(0, 500) || null,
+            amount: booking.amount ?? 0,
+            currency: booking.currency ?? "EGP",
+            startsAt: booking.startsAt ?? null,
+            status: "pending_review",
+            createdAt: now,
+          });
+          tx.set(paymentRef, {
+            id: paymentRef.id,
+            bookingId: body.bookingId,
+            uid: decoded.uid,
+            therapistId: booking.therapistId,
+            provider: "instapay",
+            amount: booking.amount ?? 0,
+            currency: booking.currency ?? "EGP",
+            status: "pending",
+            proofId: proofRef.id,
+            createdAt: now,
+          });
+          tx.update(check.snap.ref, {
+            status: "awaiting_verification",
+            paymentProvider: "instapay",
+            paymentId: paymentRef.id,
+            proofId: proofRef.id,
+            updatedAt: now,
+          });
+          tx.set(db.collection("notifications").doc(), {
+            ...notificationPayload(booking.therapistId, "instapay.proof_received"),
+            bookingId: body.bookingId,
             createdAt: now,
           });
         });
 
-        try {
-          // 2. Directly confirm the booking in the database using the native confirmation pipeline
-          await confirmBookingPayment(db, bookingRef, booking as any, decoded.uid, "instapay");
-
-          return Response.json({
-            ok: true,
-            proofId: proofRef.id,
-            confirmed: true,
-          });
-        } catch (err) {
-          const msg = err instanceof Error ? err.message : String(err);
-          console.error("[api/instapay/proof-mock]", msg);
-          return Response.json({ error: msg }, { status: 500 });
-        }
+        return Response.json({ ok: true, proofId: proofRef.id, status: "awaiting_verification" });
       },
     },
   },

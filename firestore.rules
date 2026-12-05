@@ -86,10 +86,15 @@ service cloud.firestore {
     }
 
     // Therapists ------------------------------------------------------------
+    // Created on approval by the server (Admin SDK). Owners may edit their
+    // profile but never their approval, rating or identity fields.
     match /therapists/{id} {
       allow read:   if true;
-      allow create: if isSignedIn();
-      allow update: if isAdmin() || (isSignedIn() && resource.data.uid == request.auth.uid);
+      allow create: if isAdmin();
+      allow update: if isAdmin()
+        || (isSignedIn() && resource.data.uid == request.auth.uid
+            && !request.resource.data.diff(resource.data).affectedKeys()
+                 .hasAny(['approved', 'rating', 'ratingCount', 'uid', 'id']));
       allow delete: if isAdmin();
     }
 
@@ -107,21 +112,29 @@ service cloud.firestore {
       return !request.resource.data.diff(resource.data).affectedKeys().hasAny(['status', 'bookingId', 'lockedBy', 'lockedAt']);
     }
 
-    function isOpenSlot() {
-      return resource.data.status == 'open';
+    // Therapist may open/close their own free slots; locked/booked slots are
+    // only changed by the server.
+    function isFreeSlot(data) {
+      return data.status == 'open' || data.status == 'closed';
+    }
+    function slotBookingFieldsUnchanged() {
+      return !request.resource.data.diff(resource.data).affectedKeys().hasAny(['bookingId', 'lockedBy', 'lockedAt', 'therapistId', 'startsAt', 'endsAt']);
     }
 
     // Availability ----------------------------------------------------------
     match /availabilitySlots/{id} {
       allow read:   if true;
-      allow create: if isSignedIn() && (isTherapist() || isAdmin())
-        && request.resource.data.status == 'open';
+      allow create: if isAdmin()
+        || (isTherapist()
+            && request.resource.data.therapistId == request.auth.uid
+            && request.resource.data.status == 'open');
       allow update: if isAdmin()
         || (isSignedIn()
             && resource.data.therapistId == request.auth.uid
-            && (isOpenSlot() || slotStatusUnchanged()));
+            && slotBookingFieldsUnchanged()
+            && ((isFreeSlot(resource.data) && isFreeSlot(request.resource.data)) || slotStatusUnchanged()));
       allow delete: if isAdmin()
-        || (isSignedIn() && resource.data.therapistId == request.auth.uid && isOpenSlot());
+        || (isSignedIn() && resource.data.therapistId == request.auth.uid && isFreeSlot(resource.data));
     }
 
     // Bookings --------------------------------------------------------------
@@ -131,10 +144,10 @@ service cloud.firestore {
         resource.data.therapistId == request.auth.uid ||
         isAdmin()
       );
-      // Bookings are created only via Admin SDK (/api/booking/lock).
+      // Bookings are created and changed only via the server (lock, payment,
+      // cancel routes) so status and payment fields can't be forged.
       allow create: if false;
-      allow update: if isAdmin()
-        || (isSignedIn() && (resource.data.patientUid == request.auth.uid || resource.data.therapistId == request.auth.uid));
+      allow update: if isAdmin();
       allow delete: if isAdmin();
     }
 
@@ -183,8 +196,11 @@ service cloud.firestore {
         resource.data.therapistId == request.auth.uid ||
         isAdmin()
       );
-      allow write:  if isAdmin()
-        || (isSignedIn() && resource.data.therapistId == request.auth.uid);
+      allow create, delete: if isAdmin();
+      allow update: if isAdmin()
+        || (isSignedIn() && resource.data.therapistId == request.auth.uid
+            && !request.resource.data.diff(resource.data).affectedKeys()
+                 .hasAny(['therapistId', 'patientUid', 'bookingId', 'slotId', 'roomUrl', 'roomName']));
     }
 
     // Reports ---------------------------------------------------------------
@@ -214,7 +230,9 @@ service cloud.firestore {
 
     // Notifications ---------------------------------------------------------
     match /notifications/{id} {
-      allow read, update: if isSignedIn() && resource.data.uid == request.auth.uid;
+      allow read: if isSignedIn() && resource.data.uid == request.auth.uid;
+      allow update: if isSignedIn() && resource.data.uid == request.auth.uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['read', 'readAt', 'seen', 'seenAt']);
       allow create, delete: if isAdmin();
     }
 
@@ -272,9 +290,8 @@ service cloud.firestore {
         resource.data.therapistId == request.auth.uid ||
         isAdmin()
       );
-      allow create: if isSignedIn() && request.resource.data.uid == request.auth.uid;
-      // Therapist or admin may update (approve/reject) — actual writes go through Admin SDK
-      allow update: if isAdmin() || (isTherapist() && resource.data.therapistId == request.auth.uid);
+      // Created and reviewed only through the server (/api/instapay/proof, /api/admin/instapay/verify).
+      allow create, update: if false;
       allow delete: if isAdmin();
     }
 

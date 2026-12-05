@@ -85,3 +85,24 @@ export async function verifyIdToken(req: Request) {
     return null;
   }
 }
+
+/**
+ * Resolve the caller's role: custom claim first, then users/{uid}.role.
+ * Seeded admins may only have the Firestore field, not the claim.
+ */
+export async function resolveRole(decoded: { uid: string } & Record<string, unknown>): Promise<string | null> {
+  const claim = (decoded.role as string | undefined) ?? (decoded.admin === true ? "admin" : undefined);
+  if (claim) return claim;
+  const db = adminDb();
+  if (!db) return null;
+  try {
+    const snap = await db.collection("users").doc(decoded.uid).get();
+    return (snap.data()?.role as string | undefined) ?? null;
+  } catch {
+    return null;
+  }
+}
+
+export async function isAdminCaller(decoded: { uid: string } & Record<string, unknown>): Promise<boolean> {
+  return (await resolveRole(decoded)) === "admin";
+}

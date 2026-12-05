@@ -60,16 +60,34 @@ export const Route = createFileRoute("/api/ai/intake")({
           });
         }
 
-        const payload = JSON.stringify({ role, locale, answers });
-        const { data, usage } = await generateJson<IntakeResult>({
+        // Bound the payload: answers are free text from the client.
+        const safeAnswers: Record<string, string> = {};
+        for (const [k, v] of Object.entries(answers).slice(0, 40)) {
+          safeAnswers[String(k).slice(0, 60)] = String(v ?? "").slice(0, 1200);
+        }
+        const payload = JSON.stringify({ role, locale, answers: safeAnswers });
+        let data: IntakeResult;
+        let usage: { totalTokens?: number } | undefined;
+        try {
+          ({ data, usage } = await generateJson<IntakeResult>({
           systemInstruction: INTAKE_ANALYSIS_SYS,
           messages: [{ role: "user", content: payload }],
-          temperature: 0.4,
-          thinkingBudget: 0,
+          thinking: "minimal",
           safetySettings: SAFETY_STRUCTURED_JSON,
           maxOutputTokens: 2048,
           schema: INTAKE_SCHEMA,
-        });
+          }));
+        } catch (err) {
+          console.warn("[api/ai/intake] model failed", err);
+          return Response.json({
+            summary: "",
+            suggestedSpecialties: ["general"],
+            languageMatch: [locale],
+            format: "both",
+            tone: "gentle",
+            degraded: true,
+          });
+        }
 
         const db = adminDb();
         if (db && usage) {

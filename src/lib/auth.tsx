@@ -14,6 +14,8 @@ import {
   reauthenticateWithCredential,
   GoogleAuthProvider,
   signInWithPopup,
+  signInWithRedirect,
+  getRedirectResult,
   type User,
 } from "firebase/auth";
 import { doc, getDoc, setDoc, serverTimestamp } from "firebase/firestore";
@@ -126,6 +128,15 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     return unsub;
   }, []);
 
+  // Complete any pending redirect sign-in (Google fallback). onAuthStateChanged
+  // restores the session on its own; this surfaces redirect-specific errors.
+  React.useEffect(() => {
+    if (!isFirebaseConfigured || !auth) return;
+    getRedirectResult(auth).catch((err) => {
+      console.warn("[auth] redirect sign-in failed", err);
+    });
+  }, []);
+
   const signIn = React.useCallback(async (email: string, password: string) => {
     if (!auth) throw new Error("Firebase not configured");
     await signInWithEmailAndPassword(auth, email, password);
@@ -141,7 +152,25 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const signInWithGoogle = React.useCallback(async () => {
     if (!auth) throw new Error("Firebase not configured");
     const provider = new GoogleAuthProvider();
-    await signInWithPopup(auth, provider);
+    try {
+      await signInWithPopup(auth, provider);
+    } catch (e) {
+      // Popups can't open in mobile/in-app webviews, when blocked by the
+      // browser, or when a cross-origin COOP policy severs the opener↔popup
+      // link (the source of the "window.closed" console warnings). Fall back
+      // to a full-page redirect — it completes on return via getRedirectResult.
+      const code = (e as { code?: string })?.code ?? "";
+      const popupUnavailable =
+        code === "auth/popup-blocked" ||
+        code === "auth/popup-closed-by-user" ||
+        code === "auth/operation-not-supported-in-environment" ||
+        code === "auth/web-storage-unsupported";
+      if (popupUnavailable) {
+        await signInWithRedirect(auth, provider);
+        return; // page navigates away; resolves after redirect on next load
+      }
+      throw e; // user-cancelled (popup-closed-by-user) and real errors bubble up
+    }
   }, []);
 
   const resetPassword = React.useCallback(async (email: string, continueUrl?: string) => {

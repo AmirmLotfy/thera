@@ -37,7 +37,7 @@ function afterAuthNavigate(nav: ReturnType<typeof useNavigate>, role: string | n
 
 function LoginPage() {
   const { t } = useI18n();
-  const { signIn, configured, effectiveRole } = useAuth();
+  const { signIn, configured, effectiveRole, user, loading: authLoading } = useAuth();
   const nav = useNavigate();
   const { redirect } = Route.useSearch();
 
@@ -62,10 +62,12 @@ function LoginPage() {
     } finally { setLoading(false); }
   }
 
-  // If already authenticated with a role, send straight to dashboard.
+  // Route any authenticated user away from the login form once auth resolves:
+  // role-bearing users go to their dashboard, role-less ones (e.g. a fresh
+  // Google sign-up returning from the redirect fallback) go to /auth/role.
   React.useEffect(() => {
-    if (effectiveRole) afterAuthNavigate(nav, effectiveRole, redirect);
-  }, [effectiveRole, nav, redirect]);
+    if (!authLoading && user) afterAuthNavigate(nav, effectiveRole, redirect);
+  }, [user, authLoading, effectiveRole, nav, redirect]);
 
   return (
     <form onSubmit={submit} className="space-y-4 rounded-3xl border border-border/70 bg-card p-6">

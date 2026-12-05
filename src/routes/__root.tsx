@@ -54,6 +54,11 @@ export const Route = createRootRoute({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
+      // The app ships its own EN/AR switcher. Opt out of Chrome's built-in
+      // translator (and translation extensions): they rewrite text nodes
+      // before React hydrates, which is a common trigger of hydration
+      // mismatch errors (React #418/#425) on bilingual SSR pages.
+      { name: "google", content: "notranslate" },
       { title: seo.rootTitle },
       { name: "description", content: seo.rootDesc },
       { name: "author", content: "Thera" },
@@ -90,7 +95,7 @@ function RootShell({ children }: { children: React.ReactNode }) {
   const { locale } = Route.useRouteContext();
   const dir = locale === "ar" ? "rtl" : "ltr";
   return (
-    <html lang={locale} dir={dir} suppressHydrationWarning>
+    <html lang={locale} dir={dir} translate="no" className="notranslate" suppressHydrationWarning>
       <head>
         <HeadContent />
       </head>
