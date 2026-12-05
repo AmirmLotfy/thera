@@ -1,0 +1,10 @@
+# Never upload local secrets or data to Vercel builds.
+.env
+.env.*
+!.env.example
+scripts/backups
+.claude
+node_modules
+dist
+.output
+.vercel/output
