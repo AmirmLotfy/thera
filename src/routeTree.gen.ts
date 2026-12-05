@@ -9,153 +9,98 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as TherapistsRouteImport } from './routes/therapists'
-import { Route as TermsRouteImport } from './routes/terms'
-import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
-import { Route as SignupRouteImport } from './routes/signup'
-import { Route as PrivacyRouteImport } from './routes/privacy'
-import { Route as LoginRouteImport } from './routes/login'
-import { Route as HowItWorksRouteImport } from './routes/how-it-works'
-import { Route as FaqRouteImport } from './routes/faq'
-import { Route as ContactRouteImport } from './routes/contact'
-import { Route as BlogRouteImport } from './routes/blog'
-import { Route as AuthRouteImport } from './routes/auth'
-import { Route as AboutRouteImport } from './routes/about'
-import { Route as R500RouteImport } from './routes/500'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as TherapistsIndexRouteImport } from './routes/therapists.index'
-import { Route as BlogIndexRouteImport } from './routes/blog.index'
-import { Route as TherapistsIdRouteImport } from './routes/therapists.$id'
-import { Route as SettingsSecurityRouteImport } from './routes/settings.security'
-import { Route as OnboardingRoleRouteImport } from './routes/onboarding.$role'
-import { Route as DashboardAdminRouteImport } from './routes/dashboard.admin'
-import { Route as DashboardRoleRouteImport } from './routes/dashboard.$role'
-import { Route as CheckoutSuccessRouteImport } from './routes/checkout.success'
-import { Route as CheckoutCancelRouteImport } from './routes/checkout.cancel'
-import { Route as CheckoutBookingIdRouteImport } from './routes/checkout.$bookingId'
-import { Route as BookTherapistIdRouteImport } from './routes/book.$therapistId'
-import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
-import { Route as AuthVerifyEmailRouteImport } from './routes/auth.verify-email'
-import { Route as AuthSignupRouteImport } from './routes/auth.signup'
-import { Route as AuthRoleRouteImport } from './routes/auth.role'
-import { Route as AuthResetPasswordRouteImport } from './routes/auth.reset-password'
-import { Route as AuthLoginRouteImport } from './routes/auth.login'
-import { Route as AuthForgotRouteImport } from './routes/auth.forgot'
+import { Route as R500RouteImport } from './routes/500'
+import { Route as AboutRouteImport } from './routes/about'
+import { Route as AuthRouteImport } from './routes/auth'
+import { Route as BlogRouteImport } from './routes/blog'
+import { Route as ContactRouteImport } from './routes/contact'
+import { Route as FaqRouteImport } from './routes/faq'
+import { Route as HowItWorksRouteImport } from './routes/how-it-works'
+import { Route as LoginRouteImport } from './routes/login'
+import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as SignupRouteImport } from './routes/signup'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as TermsRouteImport } from './routes/terms'
+import { Route as TherapistsRouteImport } from './routes/therapists'
 import { Route as AuthActionRouteImport } from './routes/auth.action'
-import { Route as DashboardRoleIndexRouteImport } from './routes/dashboard.$role.index'
-import { Route as DashboardAdminUsersRouteImport } from './routes/dashboard.admin.users'
-import { Route as DashboardAdminSettingsRouteImport } from './routes/dashboard.admin.settings'
-import { Route as DashboardAdminSessionsRouteImport } from './routes/dashboard.admin.sessions'
-import { Route as DashboardAdminPaymentsRouteImport } from './routes/dashboard.admin.payments'
-import { Route as DashboardAdminContentRouteImport } from './routes/dashboard.admin.content'
-import { Route as DashboardAdminAnalyticsRouteImport } from './routes/dashboard.admin.analytics'
-import { Route as DashboardAdminAiLogsRouteImport } from './routes/dashboard.admin.ai-logs'
-import { Route as DashboardRoleVoiceRouteImport } from './routes/dashboard.$role.voice'
-import { Route as DashboardRoleVibeRouteImport } from './routes/dashboard.$role.vibe'
-import { Route as DashboardRoleReportsRouteImport } from './routes/dashboard.$role.reports'
-import { Route as DashboardRoleProfileRouteImport } from './routes/dashboard.$role.profile'
-import { Route as DashboardRolePendingRouteImport } from './routes/dashboard.$role.pending'
-import { Route as DashboardRoleNotificationsRouteImport } from './routes/dashboard.$role.notifications'
-import { Route as DashboardRoleMoodRouteImport } from './routes/dashboard.$role.mood'
-import { Route as DashboardRoleInstapayRouteImport } from './routes/dashboard.$role.instapay'
-import { Route as DashboardRoleFindRouteImport } from './routes/dashboard.$role.find'
-import { Route as DashboardRoleChildrenRouteImport } from './routes/dashboard.$role.children'
-import { Route as DashboardRoleChatRouteImport } from './routes/dashboard.$role.chat'
-import { Route as DashboardRoleBookingsRouteImport } from './routes/dashboard.$role.bookings'
-import { Route as DashboardRoleAvailabilityRouteImport } from './routes/dashboard.$role.availability'
-import { Route as DashboardRoleApprovalsRouteImport } from './routes/dashboard.$role.approvals'
-import { Route as DashboardRoleAchievementsRouteImport } from './routes/dashboard.$role.achievements'
-import { Route as ApiUploadsCreateRouteImport } from './routes/api/uploads/create'
-import { Route as ApiUploadsIdRouteImport } from './routes/api/uploads/$id'
-import { Route as ApiReportsCreateRouteImport } from './routes/api/reports/create'
-import { Route as ApiPolarWebhookRouteImport } from './routes/api/polar/webhook'
-import { Route as ApiPolarVerifyRouteImport } from './routes/api/polar/verify'
-import { Route as ApiPolarCheckoutRouteImport } from './routes/api/polar/checkout'
-import { Route as ApiPaymentsSandboxRouteImport } from './routes/api/payments/sandbox'
-import { Route as ApiInstapayProofRouteImport } from './routes/api/instapay/proof'
-import { Route as ApiCronDailyRouteImport } from './routes/api/cron/daily'
-import { Route as ApiCareMessagesRouteImport } from './routes/api/care/messages'
-import { Route as ApiBookingLockRouteImport } from './routes/api/booking/lock'
-import { Route as ApiBookingInstantRouteImport } from './routes/api/booking/instant'
-import { Route as ApiBookingCancelRouteImport } from './routes/api/booking/cancel'
-import { Route as ApiAvailabilitySyncRouteImport } from './routes/api/availability/sync'
-import { Route as ApiAvailabilityEnsureRouteImport } from './routes/api/availability/ensure'
-import { Route as ApiAiTranscribeRouteImport } from './routes/api/ai/transcribe'
-import { Route as ApiAiSummarizeRouteImport } from './routes/api/ai/summarize'
-import { Route as ApiAiLiveTokenRouteImport } from './routes/api/ai/live-token'
-import { Route as ApiAiIntakeRouteImport } from './routes/api/ai/intake'
-import { Route as ApiAiCrisisCheckRouteImport } from './routes/api/ai/crisis-check'
-import { Route as ApiAiChatRouteImport } from './routes/api/ai/chat'
+import { Route as AuthForgotRouteImport } from './routes/auth.forgot'
+import { Route as AuthLoginRouteImport } from './routes/auth.login'
+import { Route as AuthResetPasswordRouteImport } from './routes/auth.reset-password'
+import { Route as AuthRoleRouteImport } from './routes/auth.role'
+import { Route as AuthSignupRouteImport } from './routes/auth.signup'
+import { Route as AuthVerifyEmailRouteImport } from './routes/auth.verify-email'
+import { Route as BlogIndexRouteImport } from './routes/blog.index'
+import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
+import { Route as BookTherapistIdRouteImport } from './routes/book.$therapistId'
+import { Route as CheckoutBookingIdRouteImport } from './routes/checkout.$bookingId'
+import { Route as CheckoutCancelRouteImport } from './routes/checkout.cancel'
+import { Route as CheckoutSuccessRouteImport } from './routes/checkout.success'
+import { Route as DashboardRoleRouteImport } from './routes/dashboard.$role'
+import { Route as DashboardAdminRouteImport } from './routes/dashboard.admin'
+import { Route as OnboardingRoleRouteImport } from './routes/onboarding.$role'
+import { Route as SettingsSecurityRouteImport } from './routes/settings.security'
+import { Route as TherapistsIndexRouteImport } from './routes/therapists.index'
+import { Route as TherapistsIdRouteImport } from './routes/therapists.$id'
 import { Route as ApiAdminApproveTherapistRouteImport } from './routes/api/admin/approve-therapist'
-import { Route as DashboardRoleSessionsIndexRouteImport } from './routes/dashboard.$role.sessions.index'
-import { Route as DashboardRoleInboxIndexRouteImport } from './routes/dashboard.$role.inbox.index'
-import { Route as DashboardRoleSessionsIdRouteImport } from './routes/dashboard.$role.sessions.$id'
-import { Route as DashboardRoleInboxThreadIdRouteImport } from './routes/dashboard.$role.inbox.$threadId'
-import { Route as ApiSessionsIdTokenRouteImport } from './routes/api/sessions.$id.token'
-import { Route as ApiSessionsIdEndRouteImport } from './routes/api/sessions.$id.end'
-import { Route as ApiCareThreadsOpenRouteImport } from './routes/api/care/threads/open'
-import { Route as ApiAdminUsersStatusRouteImport } from './routes/api/admin/users.status'
-import { Route as ApiAdminPaymentsRefundRouteImport } from './routes/api/admin/payments.refund'
+import { Route as ApiAiChatRouteImport } from './routes/api/ai/chat'
+import { Route as ApiAiCrisisCheckRouteImport } from './routes/api/ai/crisis-check'
+import { Route as ApiAiIntakeRouteImport } from './routes/api/ai/intake'
+import { Route as ApiAiLiveTokenRouteImport } from './routes/api/ai/live-token'
+import { Route as ApiAiSummarizeRouteImport } from './routes/api/ai/summarize'
+import { Route as ApiAiTranscribeRouteImport } from './routes/api/ai/transcribe'
+import { Route as ApiAvailabilityEnsureRouteImport } from './routes/api/availability/ensure'
+import { Route as ApiAvailabilitySyncRouteImport } from './routes/api/availability/sync'
+import { Route as ApiBookingCancelRouteImport } from './routes/api/booking/cancel'
+import { Route as ApiBookingInstantRouteImport } from './routes/api/booking/instant'
+import { Route as ApiBookingLockRouteImport } from './routes/api/booking/lock'
+import { Route as ApiCareMessagesRouteImport } from './routes/api/care/messages'
+import { Route as ApiCronDailyRouteImport } from './routes/api/cron/daily'
+import { Route as ApiInstapayProofRouteImport } from './routes/api/instapay/proof'
+import { Route as ApiPaymentsSandboxRouteImport } from './routes/api/payments/sandbox'
+import { Route as ApiPolarCheckoutRouteImport } from './routes/api/polar/checkout'
+import { Route as ApiPolarVerifyRouteImport } from './routes/api/polar/verify'
+import { Route as ApiPolarWebhookRouteImport } from './routes/api/polar/webhook'
+import { Route as ApiReportsCreateRouteImport } from './routes/api/reports/create'
+import { Route as ApiUploadsIdRouteImport } from './routes/api/uploads/$id'
+import { Route as ApiUploadsCreateRouteImport } from './routes/api/uploads/create'
+import { Route as DashboardRoleIndexRouteImport } from './routes/dashboard.$role.index'
+import { Route as DashboardRoleAchievementsRouteImport } from './routes/dashboard.$role.achievements'
+import { Route as DashboardRoleApprovalsRouteImport } from './routes/dashboard.$role.approvals'
+import { Route as DashboardRoleAvailabilityRouteImport } from './routes/dashboard.$role.availability'
+import { Route as DashboardRoleBookingsRouteImport } from './routes/dashboard.$role.bookings'
+import { Route as DashboardRoleChatRouteImport } from './routes/dashboard.$role.chat'
+import { Route as DashboardRoleChildrenRouteImport } from './routes/dashboard.$role.children'
+import { Route as DashboardRoleFindRouteImport } from './routes/dashboard.$role.find'
+import { Route as DashboardRoleInstapayRouteImport } from './routes/dashboard.$role.instapay'
+import { Route as DashboardRoleMoodRouteImport } from './routes/dashboard.$role.mood'
+import { Route as DashboardRoleNotificationsRouteImport } from './routes/dashboard.$role.notifications'
+import { Route as DashboardRolePendingRouteImport } from './routes/dashboard.$role.pending'
+import { Route as DashboardRoleProfileRouteImport } from './routes/dashboard.$role.profile'
+import { Route as DashboardRoleReportsRouteImport } from './routes/dashboard.$role.reports'
+import { Route as DashboardRoleVibeRouteImport } from './routes/dashboard.$role.vibe'
+import { Route as DashboardRoleVoiceRouteImport } from './routes/dashboard.$role.voice'
+import { Route as DashboardAdminAiLogsRouteImport } from './routes/dashboard.admin.ai-logs'
+import { Route as DashboardAdminAnalyticsRouteImport } from './routes/dashboard.admin.analytics'
+import { Route as DashboardAdminContentRouteImport } from './routes/dashboard.admin.content'
+import { Route as DashboardAdminPaymentsRouteImport } from './routes/dashboard.admin.payments'
+import { Route as DashboardAdminSessionsRouteImport } from './routes/dashboard.admin.sessions'
+import { Route as DashboardAdminSettingsRouteImport } from './routes/dashboard.admin.settings'
+import { Route as DashboardAdminUsersRouteImport } from './routes/dashboard.admin.users'
 import { Route as ApiAdminInstapayVerifyRouteImport } from './routes/api/admin/instapay.verify'
+import { Route as ApiAdminPaymentsRefundRouteImport } from './routes/api/admin/payments.refund'
+import { Route as ApiAdminUsersStatusRouteImport } from './routes/api/admin/users.status'
+import { Route as ApiCareThreadsOpenRouteImport } from './routes/api/care/threads/open'
+import { Route as ApiSessionsIdEndRouteImport } from './routes/api/sessions.$id.end'
+import { Route as ApiSessionsIdTokenRouteImport } from './routes/api/sessions.$id.token'
+import { Route as DashboardRoleInboxIndexRouteImport } from './routes/dashboard.$role.inbox.index'
+import { Route as DashboardRoleInboxThreadIdRouteImport } from './routes/dashboard.$role.inbox.$threadId'
+import { Route as DashboardRoleSessionsIndexRouteImport } from './routes/dashboard.$role.sessions.index'
+import { Route as DashboardRoleSessionsIdRouteImport } from './routes/dashboard.$role.sessions.$id'
 
-const TherapistsRoute = TherapistsRouteImport.update({
-  id: '/therapists',
-  path: '/therapists',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const TermsRoute = TermsRouteImport.update({
-  id: '/terms',
-  path: '/terms',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
-  id: '/sitemap.xml',
-  path: '/sitemap.xml',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SignupRoute = SignupRouteImport.update({
-  id: '/signup',
-  path: '/signup',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const PrivacyRoute = PrivacyRouteImport.update({
-  id: '/privacy',
-  path: '/privacy',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const LoginRoute = LoginRouteImport.update({
-  id: '/login',
-  path: '/login',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const HowItWorksRoute = HowItWorksRouteImport.update({
-  id: '/how-it-works',
-  path: '/how-it-works',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const FaqRoute = FaqRouteImport.update({
-  id: '/faq',
-  path: '/faq',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ContactRoute = ContactRouteImport.update({
-  id: '/contact',
-  path: '/contact',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const BlogRoute = BlogRouteImport.update({
-  id: '/blog',
-  path: '/blog',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AuthRoute = AuthRouteImport.update({
-  id: '/auth',
-  path: '/auth',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AboutRoute = AboutRouteImport.update({
-  id: '/about',
-  path: '/about',
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const R500Route = R500RouteImport.update({
@@ -163,94 +108,69 @@ const R500Route = R500RouteImport.update({
   path: '/500',
   getParentRoute: () => rootRouteImport,
 } as any)
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
+const AboutRoute = AboutRouteImport.update({
+  id: '/about',
+  path: '/about',
   getParentRoute: () => rootRouteImport,
 } as any)
-const TherapistsIndexRoute = TherapistsIndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => TherapistsRoute,
-} as any)
-const BlogIndexRoute = BlogIndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => BlogRoute,
-} as any)
-const TherapistsIdRoute = TherapistsIdRouteImport.update({
-  id: '/$id',
-  path: '/$id',
-  getParentRoute: () => TherapistsRoute,
-} as any)
-const SettingsSecurityRoute = SettingsSecurityRouteImport.update({
-  id: '/settings/security',
-  path: '/settings/security',
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
   getParentRoute: () => rootRouteImport,
 } as any)
-const OnboardingRoleRoute = OnboardingRoleRouteImport.update({
-  id: '/onboarding/$role',
-  path: '/onboarding/$role',
+const BlogRoute = BlogRouteImport.update({
+  id: '/blog',
+  path: '/blog',
   getParentRoute: () => rootRouteImport,
 } as any)
-const DashboardAdminRoute = DashboardAdminRouteImport.update({
-  id: '/dashboard/admin',
-  path: '/dashboard/admin',
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
   getParentRoute: () => rootRouteImport,
 } as any)
-const DashboardRoleRoute = DashboardRoleRouteImport.update({
-  id: '/dashboard/$role',
-  path: '/dashboard/$role',
+const FaqRoute = FaqRouteImport.update({
+  id: '/faq',
+  path: '/faq',
   getParentRoute: () => rootRouteImport,
 } as any)
-const CheckoutSuccessRoute = CheckoutSuccessRouteImport.update({
-  id: '/checkout/success',
-  path: '/checkout/success',
+const HowItWorksRoute = HowItWorksRouteImport.update({
+  id: '/how-it-works',
+  path: '/how-it-works',
   getParentRoute: () => rootRouteImport,
 } as any)
-const CheckoutCancelRoute = CheckoutCancelRouteImport.update({
-  id: '/checkout/cancel',
-  path: '/checkout/cancel',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const CheckoutBookingIdRoute = CheckoutBookingIdRouteImport.update({
-  id: '/checkout/$bookingId',
-  path: '/checkout/$bookingId',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const BookTherapistIdRoute = BookTherapistIdRouteImport.update({
-  id: '/book/$therapistId',
-  path: '/book/$therapistId',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const BlogSlugRoute = BlogSlugRouteImport.update({
-  id: '/$slug',
-  path: '/$slug',
-  getParentRoute: () => BlogRoute,
-} as any)
-const AuthVerifyEmailRoute = AuthVerifyEmailRouteImport.update({
-  id: '/verify-email',
-  path: '/verify-email',
-  getParentRoute: () => AuthRoute,
-} as any)
-const AuthSignupRoute = AuthSignupRouteImport.update({
-  id: '/signup',
-  path: '/signup',
-  getParentRoute: () => AuthRoute,
-} as any)
-const AuthRoleRoute = AuthRoleRouteImport.update({
-  id: '/role',
-  path: '/role',
-  getParentRoute: () => AuthRoute,
-} as any)
-const AuthResetPasswordRoute = AuthResetPasswordRouteImport.update({
-  id: '/reset-password',
-  path: '/reset-password',
-  getParentRoute: () => AuthRoute,
-} as any)
-const AuthLoginRoute = AuthLoginRouteImport.update({
+const LoginRoute = LoginRouteImport.update({
   id: '/login',
   path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacyRoute = PrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SignupRoute = SignupRouteImport.update({
+  id: '/signup',
+  path: '/signup',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TermsRoute = TermsRouteImport.update({
+  id: '/terms',
+  path: '/terms',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TherapistsRoute = TherapistsRouteImport.update({
+  id: '/therapists',
+  path: '/therapists',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthActionRoute = AuthActionRouteImport.update({
+  id: '/action',
+  path: '/action',
   getParentRoute: () => AuthRoute,
 } as any)
 const AuthForgotRoute = AuthForgotRouteImport.update({
@@ -258,121 +178,205 @@ const AuthForgotRoute = AuthForgotRouteImport.update({
   path: '/forgot',
   getParentRoute: () => AuthRoute,
 } as any)
-const AuthActionRoute = AuthActionRouteImport.update({
-  id: '/action',
-  path: '/action',
+const AuthLoginRoute = AuthLoginRouteImport.update({
+  id: '/login',
+  path: '/login',
   getParentRoute: () => AuthRoute,
+} as any)
+const AuthResetPasswordRoute = AuthResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
+  getParentRoute: () => AuthRoute,
+} as any)
+const AuthRoleRoute = AuthRoleRouteImport.update({
+  id: '/role',
+  path: '/role',
+  getParentRoute: () => AuthRoute,
+} as any)
+const AuthSignupRoute = AuthSignupRouteImport.update({
+  id: '/signup',
+  path: '/signup',
+  getParentRoute: () => AuthRoute,
+} as any)
+const AuthVerifyEmailRoute = AuthVerifyEmailRouteImport.update({
+  id: '/verify-email',
+  path: '/verify-email',
+  getParentRoute: () => AuthRoute,
+} as any)
+const BlogIndexRoute = BlogIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => BlogRoute,
+} as any)
+const BlogSlugRoute = BlogSlugRouteImport.update({
+  id: '/$slug',
+  path: '/$slug',
+  getParentRoute: () => BlogRoute,
+} as any)
+const BookTherapistIdRoute = BookTherapistIdRouteImport.update({
+  id: '/book/$therapistId',
+  path: '/book/$therapistId',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CheckoutBookingIdRoute = CheckoutBookingIdRouteImport.update({
+  id: '/checkout/$bookingId',
+  path: '/checkout/$bookingId',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CheckoutCancelRoute = CheckoutCancelRouteImport.update({
+  id: '/checkout/cancel',
+  path: '/checkout/cancel',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CheckoutSuccessRoute = CheckoutSuccessRouteImport.update({
+  id: '/checkout/success',
+  path: '/checkout/success',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DashboardRoleRoute = DashboardRoleRouteImport.update({
+  id: '/dashboard/$role',
+  path: '/dashboard/$role',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DashboardAdminRoute = DashboardAdminRouteImport.update({
+  id: '/dashboard/admin',
+  path: '/dashboard/admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OnboardingRoleRoute = OnboardingRoleRouteImport.update({
+  id: '/onboarding/$role',
+  path: '/onboarding/$role',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SettingsSecurityRoute = SettingsSecurityRouteImport.update({
+  id: '/settings/security',
+  path: '/settings/security',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TherapistsIndexRoute = TherapistsIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => TherapistsRoute,
+} as any)
+const TherapistsIdRoute = TherapistsIdRouteImport.update({
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => TherapistsRoute,
+} as any)
+const ApiAdminApproveTherapistRoute =
+  ApiAdminApproveTherapistRouteImport.update({
+    id: '/api/admin/approve-therapist',
+    path: '/api/admin/approve-therapist',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiAiChatRoute = ApiAiChatRouteImport.update({
+  id: '/api/ai/chat',
+  path: '/api/ai/chat',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAiCrisisCheckRoute = ApiAiCrisisCheckRouteImport.update({
+  id: '/api/ai/crisis-check',
+  path: '/api/ai/crisis-check',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAiIntakeRoute = ApiAiIntakeRouteImport.update({
+  id: '/api/ai/intake',
+  path: '/api/ai/intake',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAiLiveTokenRoute = ApiAiLiveTokenRouteImport.update({
+  id: '/api/ai/live-token',
+  path: '/api/ai/live-token',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAiSummarizeRoute = ApiAiSummarizeRouteImport.update({
+  id: '/api/ai/summarize',
+  path: '/api/ai/summarize',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAiTranscribeRoute = ApiAiTranscribeRouteImport.update({
+  id: '/api/ai/transcribe',
+  path: '/api/ai/transcribe',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAvailabilityEnsureRoute = ApiAvailabilityEnsureRouteImport.update({
+  id: '/api/availability/ensure',
+  path: '/api/availability/ensure',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAvailabilitySyncRoute = ApiAvailabilitySyncRouteImport.update({
+  id: '/api/availability/sync',
+  path: '/api/availability/sync',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiBookingCancelRoute = ApiBookingCancelRouteImport.update({
+  id: '/api/booking/cancel',
+  path: '/api/booking/cancel',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiBookingInstantRoute = ApiBookingInstantRouteImport.update({
+  id: '/api/booking/instant',
+  path: '/api/booking/instant',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiBookingLockRoute = ApiBookingLockRouteImport.update({
+  id: '/api/booking/lock',
+  path: '/api/booking/lock',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiCareMessagesRoute = ApiCareMessagesRouteImport.update({
+  id: '/api/care/messages',
+  path: '/api/care/messages',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiCronDailyRoute = ApiCronDailyRouteImport.update({
+  id: '/api/cron/daily',
+  path: '/api/cron/daily',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiInstapayProofRoute = ApiInstapayProofRouteImport.update({
+  id: '/api/instapay/proof',
+  path: '/api/instapay/proof',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPaymentsSandboxRoute = ApiPaymentsSandboxRouteImport.update({
+  id: '/api/payments/sandbox',
+  path: '/api/payments/sandbox',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPolarCheckoutRoute = ApiPolarCheckoutRouteImport.update({
+  id: '/api/polar/checkout',
+  path: '/api/polar/checkout',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPolarVerifyRoute = ApiPolarVerifyRouteImport.update({
+  id: '/api/polar/verify',
+  path: '/api/polar/verify',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPolarWebhookRoute = ApiPolarWebhookRouteImport.update({
+  id: '/api/polar/webhook',
+  path: '/api/polar/webhook',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiReportsCreateRoute = ApiReportsCreateRouteImport.update({
+  id: '/api/reports/create',
+  path: '/api/reports/create',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiUploadsIdRoute = ApiUploadsIdRouteImport.update({
+  id: '/api/uploads/$id',
+  path: '/api/uploads/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiUploadsCreateRoute = ApiUploadsCreateRouteImport.update({
+  id: '/api/uploads/create',
+  path: '/api/uploads/create',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const DashboardRoleIndexRoute = DashboardRoleIndexRouteImport.update({
   id: '/',
   path: '/',
-  getParentRoute: () => DashboardRoleRoute,
-} as any)
-const DashboardAdminUsersRoute = DashboardAdminUsersRouteImport.update({
-  id: '/users',
-  path: '/users',
-  getParentRoute: () => DashboardAdminRoute,
-} as any)
-const DashboardAdminSettingsRoute = DashboardAdminSettingsRouteImport.update({
-  id: '/settings',
-  path: '/settings',
-  getParentRoute: () => DashboardAdminRoute,
-} as any)
-const DashboardAdminSessionsRoute = DashboardAdminSessionsRouteImport.update({
-  id: '/sessions',
-  path: '/sessions',
-  getParentRoute: () => DashboardAdminRoute,
-} as any)
-const DashboardAdminPaymentsRoute = DashboardAdminPaymentsRouteImport.update({
-  id: '/payments',
-  path: '/payments',
-  getParentRoute: () => DashboardAdminRoute,
-} as any)
-const DashboardAdminContentRoute = DashboardAdminContentRouteImport.update({
-  id: '/content',
-  path: '/content',
-  getParentRoute: () => DashboardAdminRoute,
-} as any)
-const DashboardAdminAnalyticsRoute = DashboardAdminAnalyticsRouteImport.update({
-  id: '/analytics',
-  path: '/analytics',
-  getParentRoute: () => DashboardAdminRoute,
-} as any)
-const DashboardAdminAiLogsRoute = DashboardAdminAiLogsRouteImport.update({
-  id: '/ai-logs',
-  path: '/ai-logs',
-  getParentRoute: () => DashboardAdminRoute,
-} as any)
-const DashboardRoleVoiceRoute = DashboardRoleVoiceRouteImport.update({
-  id: '/voice',
-  path: '/voice',
-  getParentRoute: () => DashboardRoleRoute,
-} as any)
-const DashboardRoleVibeRoute = DashboardRoleVibeRouteImport.update({
-  id: '/vibe',
-  path: '/vibe',
-  getParentRoute: () => DashboardRoleRoute,
-} as any)
-const DashboardRoleReportsRoute = DashboardRoleReportsRouteImport.update({
-  id: '/reports',
-  path: '/reports',
-  getParentRoute: () => DashboardRoleRoute,
-} as any)
-const DashboardRoleProfileRoute = DashboardRoleProfileRouteImport.update({
-  id: '/profile',
-  path: '/profile',
-  getParentRoute: () => DashboardRoleRoute,
-} as any)
-const DashboardRolePendingRoute = DashboardRolePendingRouteImport.update({
-  id: '/pending',
-  path: '/pending',
-  getParentRoute: () => DashboardRoleRoute,
-} as any)
-const DashboardRoleNotificationsRoute =
-  DashboardRoleNotificationsRouteImport.update({
-    id: '/notifications',
-    path: '/notifications',
-    getParentRoute: () => DashboardRoleRoute,
-  } as any)
-const DashboardRoleMoodRoute = DashboardRoleMoodRouteImport.update({
-  id: '/mood',
-  path: '/mood',
-  getParentRoute: () => DashboardRoleRoute,
-} as any)
-const DashboardRoleInstapayRoute = DashboardRoleInstapayRouteImport.update({
-  id: '/instapay',
-  path: '/instapay',
-  getParentRoute: () => DashboardRoleRoute,
-} as any)
-const DashboardRoleFindRoute = DashboardRoleFindRouteImport.update({
-  id: '/find',
-  path: '/find',
-  getParentRoute: () => DashboardRoleRoute,
-} as any)
-const DashboardRoleChildrenRoute = DashboardRoleChildrenRouteImport.update({
-  id: '/children',
-  path: '/children',
-  getParentRoute: () => DashboardRoleRoute,
-} as any)
-const DashboardRoleChatRoute = DashboardRoleChatRouteImport.update({
-  id: '/chat',
-  path: '/chat',
-  getParentRoute: () => DashboardRoleRoute,
-} as any)
-const DashboardRoleBookingsRoute = DashboardRoleBookingsRouteImport.update({
-  id: '/bookings',
-  path: '/bookings',
-  getParentRoute: () => DashboardRoleRoute,
-} as any)
-const DashboardRoleAvailabilityRoute =
-  DashboardRoleAvailabilityRouteImport.update({
-    id: '/availability',
-    path: '/availability',
-    getParentRoute: () => DashboardRoleRoute,
-  } as any)
-const DashboardRoleApprovalsRoute = DashboardRoleApprovalsRouteImport.update({
-  id: '/approvals',
-  path: '/approvals',
   getParentRoute: () => DashboardRoleRoute,
 } as any)
 const DashboardRoleAchievementsRoute =
@@ -381,131 +385,146 @@ const DashboardRoleAchievementsRoute =
     path: '/achievements',
     getParentRoute: () => DashboardRoleRoute,
   } as any)
-const ApiUploadsCreateRoute = ApiUploadsCreateRouteImport.update({
-  id: '/api/uploads/create',
-  path: '/api/uploads/create',
-  getParentRoute: () => rootRouteImport,
+const DashboardRoleApprovalsRoute = DashboardRoleApprovalsRouteImport.update({
+  id: '/approvals',
+  path: '/approvals',
+  getParentRoute: () => DashboardRoleRoute,
 } as any)
-const ApiUploadsIdRoute = ApiUploadsIdRouteImport.update({
-  id: '/api/uploads/$id',
-  path: '/api/uploads/$id',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiReportsCreateRoute = ApiReportsCreateRouteImport.update({
-  id: '/api/reports/create',
-  path: '/api/reports/create',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiPolarWebhookRoute = ApiPolarWebhookRouteImport.update({
-  id: '/api/polar/webhook',
-  path: '/api/polar/webhook',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiPolarVerifyRoute = ApiPolarVerifyRouteImport.update({
-  id: '/api/polar/verify',
-  path: '/api/polar/verify',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiPolarCheckoutRoute = ApiPolarCheckoutRouteImport.update({
-  id: '/api/polar/checkout',
-  path: '/api/polar/checkout',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiPaymentsSandboxRoute = ApiPaymentsSandboxRouteImport.update({
-  id: '/api/payments/sandbox',
-  path: '/api/payments/sandbox',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiInstapayProofRoute = ApiInstapayProofRouteImport.update({
-  id: '/api/instapay/proof',
-  path: '/api/instapay/proof',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiCronDailyRoute = ApiCronDailyRouteImport.update({
-  id: '/api/cron/daily',
-  path: '/api/cron/daily',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiCareMessagesRoute = ApiCareMessagesRouteImport.update({
-  id: '/api/care/messages',
-  path: '/api/care/messages',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiBookingLockRoute = ApiBookingLockRouteImport.update({
-  id: '/api/booking/lock',
-  path: '/api/booking/lock',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiBookingInstantRoute = ApiBookingInstantRouteImport.update({
-  id: '/api/booking/instant',
-  path: '/api/booking/instant',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiBookingCancelRoute = ApiBookingCancelRouteImport.update({
-  id: '/api/booking/cancel',
-  path: '/api/booking/cancel',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiAvailabilitySyncRoute = ApiAvailabilitySyncRouteImport.update({
-  id: '/api/availability/sync',
-  path: '/api/availability/sync',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiAvailabilityEnsureRoute = ApiAvailabilityEnsureRouteImport.update({
-  id: '/api/availability/ensure',
-  path: '/api/availability/ensure',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiAiTranscribeRoute = ApiAiTranscribeRouteImport.update({
-  id: '/api/ai/transcribe',
-  path: '/api/ai/transcribe',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiAiSummarizeRoute = ApiAiSummarizeRouteImport.update({
-  id: '/api/ai/summarize',
-  path: '/api/ai/summarize',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiAiLiveTokenRoute = ApiAiLiveTokenRouteImport.update({
-  id: '/api/ai/live-token',
-  path: '/api/ai/live-token',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiAiIntakeRoute = ApiAiIntakeRouteImport.update({
-  id: '/api/ai/intake',
-  path: '/api/ai/intake',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiAiCrisisCheckRoute = ApiAiCrisisCheckRouteImport.update({
-  id: '/api/ai/crisis-check',
-  path: '/api/ai/crisis-check',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiAiChatRoute = ApiAiChatRouteImport.update({
-  id: '/api/ai/chat',
-  path: '/api/ai/chat',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiAdminApproveTherapistRoute =
-  ApiAdminApproveTherapistRouteImport.update({
-    id: '/api/admin/approve-therapist',
-    path: '/api/admin/approve-therapist',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const DashboardRoleSessionsIndexRoute =
-  DashboardRoleSessionsIndexRouteImport.update({
-    id: '/sessions/',
-    path: '/sessions/',
+const DashboardRoleAvailabilityRoute =
+  DashboardRoleAvailabilityRouteImport.update({
+    id: '/availability',
+    path: '/availability',
     getParentRoute: () => DashboardRoleRoute,
   } as any)
+const DashboardRoleBookingsRoute = DashboardRoleBookingsRouteImport.update({
+  id: '/bookings',
+  path: '/bookings',
+  getParentRoute: () => DashboardRoleRoute,
+} as any)
+const DashboardRoleChatRoute = DashboardRoleChatRouteImport.update({
+  id: '/chat',
+  path: '/chat',
+  getParentRoute: () => DashboardRoleRoute,
+} as any)
+const DashboardRoleChildrenRoute = DashboardRoleChildrenRouteImport.update({
+  id: '/children',
+  path: '/children',
+  getParentRoute: () => DashboardRoleRoute,
+} as any)
+const DashboardRoleFindRoute = DashboardRoleFindRouteImport.update({
+  id: '/find',
+  path: '/find',
+  getParentRoute: () => DashboardRoleRoute,
+} as any)
+const DashboardRoleInstapayRoute = DashboardRoleInstapayRouteImport.update({
+  id: '/instapay',
+  path: '/instapay',
+  getParentRoute: () => DashboardRoleRoute,
+} as any)
+const DashboardRoleMoodRoute = DashboardRoleMoodRouteImport.update({
+  id: '/mood',
+  path: '/mood',
+  getParentRoute: () => DashboardRoleRoute,
+} as any)
+const DashboardRoleNotificationsRoute =
+  DashboardRoleNotificationsRouteImport.update({
+    id: '/notifications',
+    path: '/notifications',
+    getParentRoute: () => DashboardRoleRoute,
+  } as any)
+const DashboardRolePendingRoute = DashboardRolePendingRouteImport.update({
+  id: '/pending',
+  path: '/pending',
+  getParentRoute: () => DashboardRoleRoute,
+} as any)
+const DashboardRoleProfileRoute = DashboardRoleProfileRouteImport.update({
+  id: '/profile',
+  path: '/profile',
+  getParentRoute: () => DashboardRoleRoute,
+} as any)
+const DashboardRoleReportsRoute = DashboardRoleReportsRouteImport.update({
+  id: '/reports',
+  path: '/reports',
+  getParentRoute: () => DashboardRoleRoute,
+} as any)
+const DashboardRoleVibeRoute = DashboardRoleVibeRouteImport.update({
+  id: '/vibe',
+  path: '/vibe',
+  getParentRoute: () => DashboardRoleRoute,
+} as any)
+const DashboardRoleVoiceRoute = DashboardRoleVoiceRouteImport.update({
+  id: '/voice',
+  path: '/voice',
+  getParentRoute: () => DashboardRoleRoute,
+} as any)
+const DashboardAdminAiLogsRoute = DashboardAdminAiLogsRouteImport.update({
+  id: '/ai-logs',
+  path: '/ai-logs',
+  getParentRoute: () => DashboardAdminRoute,
+} as any)
+const DashboardAdminAnalyticsRoute = DashboardAdminAnalyticsRouteImport.update({
+  id: '/analytics',
+  path: '/analytics',
+  getParentRoute: () => DashboardAdminRoute,
+} as any)
+const DashboardAdminContentRoute = DashboardAdminContentRouteImport.update({
+  id: '/content',
+  path: '/content',
+  getParentRoute: () => DashboardAdminRoute,
+} as any)
+const DashboardAdminPaymentsRoute = DashboardAdminPaymentsRouteImport.update({
+  id: '/payments',
+  path: '/payments',
+  getParentRoute: () => DashboardAdminRoute,
+} as any)
+const DashboardAdminSessionsRoute = DashboardAdminSessionsRouteImport.update({
+  id: '/sessions',
+  path: '/sessions',
+  getParentRoute: () => DashboardAdminRoute,
+} as any)
+const DashboardAdminSettingsRoute = DashboardAdminSettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => DashboardAdminRoute,
+} as any)
+const DashboardAdminUsersRoute = DashboardAdminUsersRouteImport.update({
+  id: '/users',
+  path: '/users',
+  getParentRoute: () => DashboardAdminRoute,
+} as any)
+const ApiAdminInstapayVerifyRoute = ApiAdminInstapayVerifyRouteImport.update({
+  id: '/api/admin/instapay/verify',
+  path: '/api/admin/instapay/verify',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAdminPaymentsRefundRoute = ApiAdminPaymentsRefundRouteImport.update({
+  id: '/api/admin/payments/refund',
+  path: '/api/admin/payments/refund',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAdminUsersStatusRoute = ApiAdminUsersStatusRouteImport.update({
+  id: '/api/admin/users/status',
+  path: '/api/admin/users/status',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiCareThreadsOpenRoute = ApiCareThreadsOpenRouteImport.update({
+  id: '/api/care/threads/open',
+  path: '/api/care/threads/open',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiSessionsIdEndRoute = ApiSessionsIdEndRouteImport.update({
+  id: '/api/sessions/$id/end',
+  path: '/api/sessions/$id/end',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiSessionsIdTokenRoute = ApiSessionsIdTokenRouteImport.update({
+  id: '/api/sessions/$id/token',
+  path: '/api/sessions/$id/token',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const DashboardRoleInboxIndexRoute = DashboardRoleInboxIndexRouteImport.update({
   id: '/inbox/',
   path: '/inbox/',
-  getParentRoute: () => DashboardRoleRoute,
-} as any)
-const DashboardRoleSessionsIdRoute = DashboardRoleSessionsIdRouteImport.update({
-  id: '/sessions/$id',
-  path: '/sessions/$id',
   getParentRoute: () => DashboardRoleRoute,
 } as any)
 const DashboardRoleInboxThreadIdRoute =
@@ -514,35 +533,16 @@ const DashboardRoleInboxThreadIdRoute =
     path: '/inbox/$threadId',
     getParentRoute: () => DashboardRoleRoute,
   } as any)
-const ApiSessionsIdTokenRoute = ApiSessionsIdTokenRouteImport.update({
-  id: '/api/sessions/$id/token',
-  path: '/api/sessions/$id/token',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiSessionsIdEndRoute = ApiSessionsIdEndRouteImport.update({
-  id: '/api/sessions/$id/end',
-  path: '/api/sessions/$id/end',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiCareThreadsOpenRoute = ApiCareThreadsOpenRouteImport.update({
-  id: '/api/care/threads/open',
-  path: '/api/care/threads/open',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiAdminUsersStatusRoute = ApiAdminUsersStatusRouteImport.update({
-  id: '/api/admin/users/status',
-  path: '/api/admin/users/status',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiAdminPaymentsRefundRoute = ApiAdminPaymentsRefundRouteImport.update({
-  id: '/api/admin/payments/refund',
-  path: '/api/admin/payments/refund',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiAdminInstapayVerifyRoute = ApiAdminInstapayVerifyRouteImport.update({
-  id: '/api/admin/instapay/verify',
-  path: '/api/admin/instapay/verify',
-  getParentRoute: () => rootRouteImport,
+const DashboardRoleSessionsIndexRoute =
+  DashboardRoleSessionsIndexRouteImport.update({
+    id: '/sessions/',
+    path: '/sessions/',
+    getParentRoute: () => DashboardRoleRoute,
+  } as any)
+const DashboardRoleSessionsIdRoute = DashboardRoleSessionsIdRouteImport.update({
+  id: '/sessions/$id',
+  path: '/sessions/$id',
+  getParentRoute: () => DashboardRoleRoute,
 } as any)
 
 export interface FileRoutesByFullPath {
@@ -1138,88 +1138,11 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/therapists': {
-      id: '/therapists'
-      path: '/therapists'
-      fullPath: '/therapists'
-      preLoaderRoute: typeof TherapistsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/terms': {
-      id: '/terms'
-      path: '/terms'
-      fullPath: '/terms'
-      preLoaderRoute: typeof TermsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/sitemap.xml': {
-      id: '/sitemap.xml'
-      path: '/sitemap.xml'
-      fullPath: '/sitemap.xml'
-      preLoaderRoute: typeof SitemapDotxmlRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/signup': {
-      id: '/signup'
-      path: '/signup'
-      fullPath: '/signup'
-      preLoaderRoute: typeof SignupRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/privacy': {
-      id: '/privacy'
-      path: '/privacy'
-      fullPath: '/privacy'
-      preLoaderRoute: typeof PrivacyRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/login': {
-      id: '/login'
-      path: '/login'
-      fullPath: '/login'
-      preLoaderRoute: typeof LoginRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/how-it-works': {
-      id: '/how-it-works'
-      path: '/how-it-works'
-      fullPath: '/how-it-works'
-      preLoaderRoute: typeof HowItWorksRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/faq': {
-      id: '/faq'
-      path: '/faq'
-      fullPath: '/faq'
-      preLoaderRoute: typeof FaqRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/contact': {
-      id: '/contact'
-      path: '/contact'
-      fullPath: '/contact'
-      preLoaderRoute: typeof ContactRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/blog': {
-      id: '/blog'
-      path: '/blog'
-      fullPath: '/blog'
-      preLoaderRoute: typeof BlogRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/auth': {
-      id: '/auth'
-      path: '/auth'
-      fullPath: '/auth'
-      preLoaderRoute: typeof AuthRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/about': {
-      id: '/about'
-      path: '/about'
-      fullPath: '/about'
-      preLoaderRoute: typeof AboutRouteImport
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/500': {
@@ -1229,130 +1152,95 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof R500RouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
+    '/about': {
+      id: '/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof AboutRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/therapists/': {
-      id: '/therapists/'
-      path: '/'
-      fullPath: '/therapists/'
-      preLoaderRoute: typeof TherapistsIndexRouteImport
-      parentRoute: typeof TherapistsRoute
-    }
-    '/blog/': {
-      id: '/blog/'
-      path: '/'
-      fullPath: '/blog/'
-      preLoaderRoute: typeof BlogIndexRouteImport
-      parentRoute: typeof BlogRoute
-    }
-    '/therapists/$id': {
-      id: '/therapists/$id'
-      path: '/$id'
-      fullPath: '/therapists/$id'
-      preLoaderRoute: typeof TherapistsIdRouteImport
-      parentRoute: typeof TherapistsRoute
-    }
-    '/settings/security': {
-      id: '/settings/security'
-      path: '/settings/security'
-      fullPath: '/settings/security'
-      preLoaderRoute: typeof SettingsSecurityRouteImport
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/onboarding/$role': {
-      id: '/onboarding/$role'
-      path: '/onboarding/$role'
-      fullPath: '/onboarding/$role'
-      preLoaderRoute: typeof OnboardingRoleRouteImport
+    '/blog': {
+      id: '/blog'
+      path: '/blog'
+      fullPath: '/blog'
+      preLoaderRoute: typeof BlogRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/dashboard/admin': {
-      id: '/dashboard/admin'
-      path: '/dashboard/admin'
-      fullPath: '/dashboard/admin'
-      preLoaderRoute: typeof DashboardAdminRouteImport
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/dashboard/$role': {
-      id: '/dashboard/$role'
-      path: '/dashboard/$role'
-      fullPath: '/dashboard/$role'
-      preLoaderRoute: typeof DashboardRoleRouteImport
+    '/faq': {
+      id: '/faq'
+      path: '/faq'
+      fullPath: '/faq'
+      preLoaderRoute: typeof FaqRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/checkout/success': {
-      id: '/checkout/success'
-      path: '/checkout/success'
-      fullPath: '/checkout/success'
-      preLoaderRoute: typeof CheckoutSuccessRouteImport
+    '/how-it-works': {
+      id: '/how-it-works'
+      path: '/how-it-works'
+      fullPath: '/how-it-works'
+      preLoaderRoute: typeof HowItWorksRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/checkout/cancel': {
-      id: '/checkout/cancel'
-      path: '/checkout/cancel'
-      fullPath: '/checkout/cancel'
-      preLoaderRoute: typeof CheckoutCancelRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/checkout/$bookingId': {
-      id: '/checkout/$bookingId'
-      path: '/checkout/$bookingId'
-      fullPath: '/checkout/$bookingId'
-      preLoaderRoute: typeof CheckoutBookingIdRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/book/$therapistId': {
-      id: '/book/$therapistId'
-      path: '/book/$therapistId'
-      fullPath: '/book/$therapistId'
-      preLoaderRoute: typeof BookTherapistIdRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/blog/$slug': {
-      id: '/blog/$slug'
-      path: '/$slug'
-      fullPath: '/blog/$slug'
-      preLoaderRoute: typeof BlogSlugRouteImport
-      parentRoute: typeof BlogRoute
-    }
-    '/auth/verify-email': {
-      id: '/auth/verify-email'
-      path: '/verify-email'
-      fullPath: '/auth/verify-email'
-      preLoaderRoute: typeof AuthVerifyEmailRouteImport
-      parentRoute: typeof AuthRoute
-    }
-    '/auth/signup': {
-      id: '/auth/signup'
-      path: '/signup'
-      fullPath: '/auth/signup'
-      preLoaderRoute: typeof AuthSignupRouteImport
-      parentRoute: typeof AuthRoute
-    }
-    '/auth/role': {
-      id: '/auth/role'
-      path: '/role'
-      fullPath: '/auth/role'
-      preLoaderRoute: typeof AuthRoleRouteImport
-      parentRoute: typeof AuthRoute
-    }
-    '/auth/reset-password': {
-      id: '/auth/reset-password'
-      path: '/reset-password'
-      fullPath: '/auth/reset-password'
-      preLoaderRoute: typeof AuthResetPasswordRouteImport
-      parentRoute: typeof AuthRoute
-    }
-    '/auth/login': {
-      id: '/auth/login'
+    '/login': {
+      id: '/login'
       path: '/login'
-      fullPath: '/auth/login'
-      preLoaderRoute: typeof AuthLoginRouteImport
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/signup': {
+      id: '/signup'
+      path: '/signup'
+      fullPath: '/signup'
+      preLoaderRoute: typeof SignupRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/terms': {
+      id: '/terms'
+      path: '/terms'
+      fullPath: '/terms'
+      preLoaderRoute: typeof TermsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/therapists': {
+      id: '/therapists'
+      path: '/therapists'
+      fullPath: '/therapists'
+      preLoaderRoute: typeof TherapistsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth/action': {
+      id: '/auth/action'
+      path: '/action'
+      fullPath: '/auth/action'
+      preLoaderRoute: typeof AuthActionRouteImport
       parentRoute: typeof AuthRoute
     }
     '/auth/forgot': {
@@ -1362,312 +1250,130 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthForgotRouteImport
       parentRoute: typeof AuthRoute
     }
-    '/auth/action': {
-      id: '/auth/action'
-      path: '/action'
-      fullPath: '/auth/action'
-      preLoaderRoute: typeof AuthActionRouteImport
+    '/auth/login': {
+      id: '/auth/login'
+      path: '/login'
+      fullPath: '/auth/login'
+      preLoaderRoute: typeof AuthLoginRouteImport
       parentRoute: typeof AuthRoute
     }
-    '/dashboard/$role/': {
-      id: '/dashboard/$role/'
+    '/auth/reset-password': {
+      id: '/auth/reset-password'
+      path: '/reset-password'
+      fullPath: '/auth/reset-password'
+      preLoaderRoute: typeof AuthResetPasswordRouteImport
+      parentRoute: typeof AuthRoute
+    }
+    '/auth/role': {
+      id: '/auth/role'
+      path: '/role'
+      fullPath: '/auth/role'
+      preLoaderRoute: typeof AuthRoleRouteImport
+      parentRoute: typeof AuthRoute
+    }
+    '/auth/signup': {
+      id: '/auth/signup'
+      path: '/signup'
+      fullPath: '/auth/signup'
+      preLoaderRoute: typeof AuthSignupRouteImport
+      parentRoute: typeof AuthRoute
+    }
+    '/auth/verify-email': {
+      id: '/auth/verify-email'
+      path: '/verify-email'
+      fullPath: '/auth/verify-email'
+      preLoaderRoute: typeof AuthVerifyEmailRouteImport
+      parentRoute: typeof AuthRoute
+    }
+    '/blog/': {
+      id: '/blog/'
       path: '/'
-      fullPath: '/dashboard/$role/'
-      preLoaderRoute: typeof DashboardRoleIndexRouteImport
-      parentRoute: typeof DashboardRoleRoute
+      fullPath: '/blog/'
+      preLoaderRoute: typeof BlogIndexRouteImport
+      parentRoute: typeof BlogRoute
     }
-    '/dashboard/admin/users': {
-      id: '/dashboard/admin/users'
-      path: '/users'
-      fullPath: '/dashboard/admin/users'
-      preLoaderRoute: typeof DashboardAdminUsersRouteImport
-      parentRoute: typeof DashboardAdminRoute
+    '/blog/$slug': {
+      id: '/blog/$slug'
+      path: '/$slug'
+      fullPath: '/blog/$slug'
+      preLoaderRoute: typeof BlogSlugRouteImport
+      parentRoute: typeof BlogRoute
     }
-    '/dashboard/admin/settings': {
-      id: '/dashboard/admin/settings'
-      path: '/settings'
-      fullPath: '/dashboard/admin/settings'
-      preLoaderRoute: typeof DashboardAdminSettingsRouteImport
-      parentRoute: typeof DashboardAdminRoute
-    }
-    '/dashboard/admin/sessions': {
-      id: '/dashboard/admin/sessions'
-      path: '/sessions'
-      fullPath: '/dashboard/admin/sessions'
-      preLoaderRoute: typeof DashboardAdminSessionsRouteImport
-      parentRoute: typeof DashboardAdminRoute
-    }
-    '/dashboard/admin/payments': {
-      id: '/dashboard/admin/payments'
-      path: '/payments'
-      fullPath: '/dashboard/admin/payments'
-      preLoaderRoute: typeof DashboardAdminPaymentsRouteImport
-      parentRoute: typeof DashboardAdminRoute
-    }
-    '/dashboard/admin/content': {
-      id: '/dashboard/admin/content'
-      path: '/content'
-      fullPath: '/dashboard/admin/content'
-      preLoaderRoute: typeof DashboardAdminContentRouteImport
-      parentRoute: typeof DashboardAdminRoute
-    }
-    '/dashboard/admin/analytics': {
-      id: '/dashboard/admin/analytics'
-      path: '/analytics'
-      fullPath: '/dashboard/admin/analytics'
-      preLoaderRoute: typeof DashboardAdminAnalyticsRouteImport
-      parentRoute: typeof DashboardAdminRoute
-    }
-    '/dashboard/admin/ai-logs': {
-      id: '/dashboard/admin/ai-logs'
-      path: '/ai-logs'
-      fullPath: '/dashboard/admin/ai-logs'
-      preLoaderRoute: typeof DashboardAdminAiLogsRouteImport
-      parentRoute: typeof DashboardAdminRoute
-    }
-    '/dashboard/$role/voice': {
-      id: '/dashboard/$role/voice'
-      path: '/voice'
-      fullPath: '/dashboard/$role/voice'
-      preLoaderRoute: typeof DashboardRoleVoiceRouteImport
-      parentRoute: typeof DashboardRoleRoute
-    }
-    '/dashboard/$role/vibe': {
-      id: '/dashboard/$role/vibe'
-      path: '/vibe'
-      fullPath: '/dashboard/$role/vibe'
-      preLoaderRoute: typeof DashboardRoleVibeRouteImport
-      parentRoute: typeof DashboardRoleRoute
-    }
-    '/dashboard/$role/reports': {
-      id: '/dashboard/$role/reports'
-      path: '/reports'
-      fullPath: '/dashboard/$role/reports'
-      preLoaderRoute: typeof DashboardRoleReportsRouteImport
-      parentRoute: typeof DashboardRoleRoute
-    }
-    '/dashboard/$role/profile': {
-      id: '/dashboard/$role/profile'
-      path: '/profile'
-      fullPath: '/dashboard/$role/profile'
-      preLoaderRoute: typeof DashboardRoleProfileRouteImport
-      parentRoute: typeof DashboardRoleRoute
-    }
-    '/dashboard/$role/pending': {
-      id: '/dashboard/$role/pending'
-      path: '/pending'
-      fullPath: '/dashboard/$role/pending'
-      preLoaderRoute: typeof DashboardRolePendingRouteImport
-      parentRoute: typeof DashboardRoleRoute
-    }
-    '/dashboard/$role/notifications': {
-      id: '/dashboard/$role/notifications'
-      path: '/notifications'
-      fullPath: '/dashboard/$role/notifications'
-      preLoaderRoute: typeof DashboardRoleNotificationsRouteImport
-      parentRoute: typeof DashboardRoleRoute
-    }
-    '/dashboard/$role/mood': {
-      id: '/dashboard/$role/mood'
-      path: '/mood'
-      fullPath: '/dashboard/$role/mood'
-      preLoaderRoute: typeof DashboardRoleMoodRouteImport
-      parentRoute: typeof DashboardRoleRoute
-    }
-    '/dashboard/$role/instapay': {
-      id: '/dashboard/$role/instapay'
-      path: '/instapay'
-      fullPath: '/dashboard/$role/instapay'
-      preLoaderRoute: typeof DashboardRoleInstapayRouteImport
-      parentRoute: typeof DashboardRoleRoute
-    }
-    '/dashboard/$role/find': {
-      id: '/dashboard/$role/find'
-      path: '/find'
-      fullPath: '/dashboard/$role/find'
-      preLoaderRoute: typeof DashboardRoleFindRouteImport
-      parentRoute: typeof DashboardRoleRoute
-    }
-    '/dashboard/$role/children': {
-      id: '/dashboard/$role/children'
-      path: '/children'
-      fullPath: '/dashboard/$role/children'
-      preLoaderRoute: typeof DashboardRoleChildrenRouteImport
-      parentRoute: typeof DashboardRoleRoute
-    }
-    '/dashboard/$role/chat': {
-      id: '/dashboard/$role/chat'
-      path: '/chat'
-      fullPath: '/dashboard/$role/chat'
-      preLoaderRoute: typeof DashboardRoleChatRouteImport
-      parentRoute: typeof DashboardRoleRoute
-    }
-    '/dashboard/$role/bookings': {
-      id: '/dashboard/$role/bookings'
-      path: '/bookings'
-      fullPath: '/dashboard/$role/bookings'
-      preLoaderRoute: typeof DashboardRoleBookingsRouteImport
-      parentRoute: typeof DashboardRoleRoute
-    }
-    '/dashboard/$role/availability': {
-      id: '/dashboard/$role/availability'
-      path: '/availability'
-      fullPath: '/dashboard/$role/availability'
-      preLoaderRoute: typeof DashboardRoleAvailabilityRouteImport
-      parentRoute: typeof DashboardRoleRoute
-    }
-    '/dashboard/$role/approvals': {
-      id: '/dashboard/$role/approvals'
-      path: '/approvals'
-      fullPath: '/dashboard/$role/approvals'
-      preLoaderRoute: typeof DashboardRoleApprovalsRouteImport
-      parentRoute: typeof DashboardRoleRoute
-    }
-    '/dashboard/$role/achievements': {
-      id: '/dashboard/$role/achievements'
-      path: '/achievements'
-      fullPath: '/dashboard/$role/achievements'
-      preLoaderRoute: typeof DashboardRoleAchievementsRouteImport
-      parentRoute: typeof DashboardRoleRoute
-    }
-    '/api/uploads/create': {
-      id: '/api/uploads/create'
-      path: '/api/uploads/create'
-      fullPath: '/api/uploads/create'
-      preLoaderRoute: typeof ApiUploadsCreateRouteImport
+    '/book/$therapistId': {
+      id: '/book/$therapistId'
+      path: '/book/$therapistId'
+      fullPath: '/book/$therapistId'
+      preLoaderRoute: typeof BookTherapistIdRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/uploads/$id': {
-      id: '/api/uploads/$id'
-      path: '/api/uploads/$id'
-      fullPath: '/api/uploads/$id'
-      preLoaderRoute: typeof ApiUploadsIdRouteImport
+    '/checkout/$bookingId': {
+      id: '/checkout/$bookingId'
+      path: '/checkout/$bookingId'
+      fullPath: '/checkout/$bookingId'
+      preLoaderRoute: typeof CheckoutBookingIdRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/reports/create': {
-      id: '/api/reports/create'
-      path: '/api/reports/create'
-      fullPath: '/api/reports/create'
-      preLoaderRoute: typeof ApiReportsCreateRouteImport
+    '/checkout/cancel': {
+      id: '/checkout/cancel'
+      path: '/checkout/cancel'
+      fullPath: '/checkout/cancel'
+      preLoaderRoute: typeof CheckoutCancelRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/polar/webhook': {
-      id: '/api/polar/webhook'
-      path: '/api/polar/webhook'
-      fullPath: '/api/polar/webhook'
-      preLoaderRoute: typeof ApiPolarWebhookRouteImport
+    '/checkout/success': {
+      id: '/checkout/success'
+      path: '/checkout/success'
+      fullPath: '/checkout/success'
+      preLoaderRoute: typeof CheckoutSuccessRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/polar/verify': {
-      id: '/api/polar/verify'
-      path: '/api/polar/verify'
-      fullPath: '/api/polar/verify'
-      preLoaderRoute: typeof ApiPolarVerifyRouteImport
+    '/dashboard/$role': {
+      id: '/dashboard/$role'
+      path: '/dashboard/$role'
+      fullPath: '/dashboard/$role'
+      preLoaderRoute: typeof DashboardRoleRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/polar/checkout': {
-      id: '/api/polar/checkout'
-      path: '/api/polar/checkout'
-      fullPath: '/api/polar/checkout'
-      preLoaderRoute: typeof ApiPolarCheckoutRouteImport
+    '/dashboard/admin': {
+      id: '/dashboard/admin'
+      path: '/dashboard/admin'
+      fullPath: '/dashboard/admin'
+      preLoaderRoute: typeof DashboardAdminRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/payments/sandbox': {
-      id: '/api/payments/sandbox'
-      path: '/api/payments/sandbox'
-      fullPath: '/api/payments/sandbox'
-      preLoaderRoute: typeof ApiPaymentsSandboxRouteImport
+    '/onboarding/$role': {
+      id: '/onboarding/$role'
+      path: '/onboarding/$role'
+      fullPath: '/onboarding/$role'
+      preLoaderRoute: typeof OnboardingRoleRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/instapay/proof': {
-      id: '/api/instapay/proof'
-      path: '/api/instapay/proof'
-      fullPath: '/api/instapay/proof'
-      preLoaderRoute: typeof ApiInstapayProofRouteImport
+    '/settings/security': {
+      id: '/settings/security'
+      path: '/settings/security'
+      fullPath: '/settings/security'
+      preLoaderRoute: typeof SettingsSecurityRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/cron/daily': {
-      id: '/api/cron/daily'
-      path: '/api/cron/daily'
-      fullPath: '/api/cron/daily'
-      preLoaderRoute: typeof ApiCronDailyRouteImport
-      parentRoute: typeof rootRouteImport
+    '/therapists/': {
+      id: '/therapists/'
+      path: '/'
+      fullPath: '/therapists/'
+      preLoaderRoute: typeof TherapistsIndexRouteImport
+      parentRoute: typeof TherapistsRoute
     }
-    '/api/care/messages': {
-      id: '/api/care/messages'
-      path: '/api/care/messages'
-      fullPath: '/api/care/messages'
-      preLoaderRoute: typeof ApiCareMessagesRouteImport
-      parentRoute: typeof rootRouteImport
+    '/therapists/$id': {
+      id: '/therapists/$id'
+      path: '/$id'
+      fullPath: '/therapists/$id'
+      preLoaderRoute: typeof TherapistsIdRouteImport
+      parentRoute: typeof TherapistsRoute
     }
-    '/api/booking/lock': {
-      id: '/api/booking/lock'
-      path: '/api/booking/lock'
-      fullPath: '/api/booking/lock'
-      preLoaderRoute: typeof ApiBookingLockRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/booking/instant': {
-      id: '/api/booking/instant'
-      path: '/api/booking/instant'
-      fullPath: '/api/booking/instant'
-      preLoaderRoute: typeof ApiBookingInstantRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/booking/cancel': {
-      id: '/api/booking/cancel'
-      path: '/api/booking/cancel'
-      fullPath: '/api/booking/cancel'
-      preLoaderRoute: typeof ApiBookingCancelRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/availability/sync': {
-      id: '/api/availability/sync'
-      path: '/api/availability/sync'
-      fullPath: '/api/availability/sync'
-      preLoaderRoute: typeof ApiAvailabilitySyncRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/availability/ensure': {
-      id: '/api/availability/ensure'
-      path: '/api/availability/ensure'
-      fullPath: '/api/availability/ensure'
-      preLoaderRoute: typeof ApiAvailabilityEnsureRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/ai/transcribe': {
-      id: '/api/ai/transcribe'
-      path: '/api/ai/transcribe'
-      fullPath: '/api/ai/transcribe'
-      preLoaderRoute: typeof ApiAiTranscribeRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/ai/summarize': {
-      id: '/api/ai/summarize'
-      path: '/api/ai/summarize'
-      fullPath: '/api/ai/summarize'
-      preLoaderRoute: typeof ApiAiSummarizeRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/ai/live-token': {
-      id: '/api/ai/live-token'
-      path: '/api/ai/live-token'
-      fullPath: '/api/ai/live-token'
-      preLoaderRoute: typeof ApiAiLiveTokenRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/ai/intake': {
-      id: '/api/ai/intake'
-      path: '/api/ai/intake'
-      fullPath: '/api/ai/intake'
-      preLoaderRoute: typeof ApiAiIntakeRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/ai/crisis-check': {
-      id: '/api/ai/crisis-check'
-      path: '/api/ai/crisis-check'
-      fullPath: '/api/ai/crisis-check'
-      preLoaderRoute: typeof ApiAiCrisisCheckRouteImport
+    '/api/admin/approve-therapist': {
+      id: '/api/admin/approve-therapist'
+      path: '/api/admin/approve-therapist'
+      fullPath: '/api/admin/approve-therapist'
+      preLoaderRoute: typeof ApiAdminApproveTherapistRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/ai/chat': {
@@ -1677,67 +1383,312 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiAiChatRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/admin/approve-therapist': {
-      id: '/api/admin/approve-therapist'
-      path: '/api/admin/approve-therapist'
-      fullPath: '/api/admin/approve-therapist'
-      preLoaderRoute: typeof ApiAdminApproveTherapistRouteImport
+    '/api/ai/crisis-check': {
+      id: '/api/ai/crisis-check'
+      path: '/api/ai/crisis-check'
+      fullPath: '/api/ai/crisis-check'
+      preLoaderRoute: typeof ApiAiCrisisCheckRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/dashboard/$role/sessions/': {
-      id: '/dashboard/$role/sessions/'
+    '/api/ai/intake': {
+      id: '/api/ai/intake'
+      path: '/api/ai/intake'
+      fullPath: '/api/ai/intake'
+      preLoaderRoute: typeof ApiAiIntakeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/ai/live-token': {
+      id: '/api/ai/live-token'
+      path: '/api/ai/live-token'
+      fullPath: '/api/ai/live-token'
+      preLoaderRoute: typeof ApiAiLiveTokenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/ai/summarize': {
+      id: '/api/ai/summarize'
+      path: '/api/ai/summarize'
+      fullPath: '/api/ai/summarize'
+      preLoaderRoute: typeof ApiAiSummarizeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/ai/transcribe': {
+      id: '/api/ai/transcribe'
+      path: '/api/ai/transcribe'
+      fullPath: '/api/ai/transcribe'
+      preLoaderRoute: typeof ApiAiTranscribeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/availability/ensure': {
+      id: '/api/availability/ensure'
+      path: '/api/availability/ensure'
+      fullPath: '/api/availability/ensure'
+      preLoaderRoute: typeof ApiAvailabilityEnsureRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/availability/sync': {
+      id: '/api/availability/sync'
+      path: '/api/availability/sync'
+      fullPath: '/api/availability/sync'
+      preLoaderRoute: typeof ApiAvailabilitySyncRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/booking/cancel': {
+      id: '/api/booking/cancel'
+      path: '/api/booking/cancel'
+      fullPath: '/api/booking/cancel'
+      preLoaderRoute: typeof ApiBookingCancelRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/booking/instant': {
+      id: '/api/booking/instant'
+      path: '/api/booking/instant'
+      fullPath: '/api/booking/instant'
+      preLoaderRoute: typeof ApiBookingInstantRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/booking/lock': {
+      id: '/api/booking/lock'
+      path: '/api/booking/lock'
+      fullPath: '/api/booking/lock'
+      preLoaderRoute: typeof ApiBookingLockRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/care/messages': {
+      id: '/api/care/messages'
+      path: '/api/care/messages'
+      fullPath: '/api/care/messages'
+      preLoaderRoute: typeof ApiCareMessagesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/cron/daily': {
+      id: '/api/cron/daily'
+      path: '/api/cron/daily'
+      fullPath: '/api/cron/daily'
+      preLoaderRoute: typeof ApiCronDailyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/instapay/proof': {
+      id: '/api/instapay/proof'
+      path: '/api/instapay/proof'
+      fullPath: '/api/instapay/proof'
+      preLoaderRoute: typeof ApiInstapayProofRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/payments/sandbox': {
+      id: '/api/payments/sandbox'
+      path: '/api/payments/sandbox'
+      fullPath: '/api/payments/sandbox'
+      preLoaderRoute: typeof ApiPaymentsSandboxRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/polar/checkout': {
+      id: '/api/polar/checkout'
+      path: '/api/polar/checkout'
+      fullPath: '/api/polar/checkout'
+      preLoaderRoute: typeof ApiPolarCheckoutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/polar/verify': {
+      id: '/api/polar/verify'
+      path: '/api/polar/verify'
+      fullPath: '/api/polar/verify'
+      preLoaderRoute: typeof ApiPolarVerifyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/polar/webhook': {
+      id: '/api/polar/webhook'
+      path: '/api/polar/webhook'
+      fullPath: '/api/polar/webhook'
+      preLoaderRoute: typeof ApiPolarWebhookRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/reports/create': {
+      id: '/api/reports/create'
+      path: '/api/reports/create'
+      fullPath: '/api/reports/create'
+      preLoaderRoute: typeof ApiReportsCreateRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/uploads/$id': {
+      id: '/api/uploads/$id'
+      path: '/api/uploads/$id'
+      fullPath: '/api/uploads/$id'
+      preLoaderRoute: typeof ApiUploadsIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/uploads/create': {
+      id: '/api/uploads/create'
+      path: '/api/uploads/create'
+      fullPath: '/api/uploads/create'
+      preLoaderRoute: typeof ApiUploadsCreateRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dashboard/$role/': {
+      id: '/dashboard/$role/'
+      path: '/'
+      fullPath: '/dashboard/$role/'
+      preLoaderRoute: typeof DashboardRoleIndexRouteImport
+      parentRoute: typeof DashboardRoleRoute
+    }
+    '/dashboard/$role/achievements': {
+      id: '/dashboard/$role/achievements'
+      path: '/achievements'
+      fullPath: '/dashboard/$role/achievements'
+      preLoaderRoute: typeof DashboardRoleAchievementsRouteImport
+      parentRoute: typeof DashboardRoleRoute
+    }
+    '/dashboard/$role/approvals': {
+      id: '/dashboard/$role/approvals'
+      path: '/approvals'
+      fullPath: '/dashboard/$role/approvals'
+      preLoaderRoute: typeof DashboardRoleApprovalsRouteImport
+      parentRoute: typeof DashboardRoleRoute
+    }
+    '/dashboard/$role/availability': {
+      id: '/dashboard/$role/availability'
+      path: '/availability'
+      fullPath: '/dashboard/$role/availability'
+      preLoaderRoute: typeof DashboardRoleAvailabilityRouteImport
+      parentRoute: typeof DashboardRoleRoute
+    }
+    '/dashboard/$role/bookings': {
+      id: '/dashboard/$role/bookings'
+      path: '/bookings'
+      fullPath: '/dashboard/$role/bookings'
+      preLoaderRoute: typeof DashboardRoleBookingsRouteImport
+      parentRoute: typeof DashboardRoleRoute
+    }
+    '/dashboard/$role/chat': {
+      id: '/dashboard/$role/chat'
+      path: '/chat'
+      fullPath: '/dashboard/$role/chat'
+      preLoaderRoute: typeof DashboardRoleChatRouteImport
+      parentRoute: typeof DashboardRoleRoute
+    }
+    '/dashboard/$role/children': {
+      id: '/dashboard/$role/children'
+      path: '/children'
+      fullPath: '/dashboard/$role/children'
+      preLoaderRoute: typeof DashboardRoleChildrenRouteImport
+      parentRoute: typeof DashboardRoleRoute
+    }
+    '/dashboard/$role/find': {
+      id: '/dashboard/$role/find'
+      path: '/find'
+      fullPath: '/dashboard/$role/find'
+      preLoaderRoute: typeof DashboardRoleFindRouteImport
+      parentRoute: typeof DashboardRoleRoute
+    }
+    '/dashboard/$role/instapay': {
+      id: '/dashboard/$role/instapay'
+      path: '/instapay'
+      fullPath: '/dashboard/$role/instapay'
+      preLoaderRoute: typeof DashboardRoleInstapayRouteImport
+      parentRoute: typeof DashboardRoleRoute
+    }
+    '/dashboard/$role/mood': {
+      id: '/dashboard/$role/mood'
+      path: '/mood'
+      fullPath: '/dashboard/$role/mood'
+      preLoaderRoute: typeof DashboardRoleMoodRouteImport
+      parentRoute: typeof DashboardRoleRoute
+    }
+    '/dashboard/$role/notifications': {
+      id: '/dashboard/$role/notifications'
+      path: '/notifications'
+      fullPath: '/dashboard/$role/notifications'
+      preLoaderRoute: typeof DashboardRoleNotificationsRouteImport
+      parentRoute: typeof DashboardRoleRoute
+    }
+    '/dashboard/$role/pending': {
+      id: '/dashboard/$role/pending'
+      path: '/pending'
+      fullPath: '/dashboard/$role/pending'
+      preLoaderRoute: typeof DashboardRolePendingRouteImport
+      parentRoute: typeof DashboardRoleRoute
+    }
+    '/dashboard/$role/profile': {
+      id: '/dashboard/$role/profile'
+      path: '/profile'
+      fullPath: '/dashboard/$role/profile'
+      preLoaderRoute: typeof DashboardRoleProfileRouteImport
+      parentRoute: typeof DashboardRoleRoute
+    }
+    '/dashboard/$role/reports': {
+      id: '/dashboard/$role/reports'
+      path: '/reports'
+      fullPath: '/dashboard/$role/reports'
+      preLoaderRoute: typeof DashboardRoleReportsRouteImport
+      parentRoute: typeof DashboardRoleRoute
+    }
+    '/dashboard/$role/vibe': {
+      id: '/dashboard/$role/vibe'
+      path: '/vibe'
+      fullPath: '/dashboard/$role/vibe'
+      preLoaderRoute: typeof DashboardRoleVibeRouteImport
+      parentRoute: typeof DashboardRoleRoute
+    }
+    '/dashboard/$role/voice': {
+      id: '/dashboard/$role/voice'
+      path: '/voice'
+      fullPath: '/dashboard/$role/voice'
+      preLoaderRoute: typeof DashboardRoleVoiceRouteImport
+      parentRoute: typeof DashboardRoleRoute
+    }
+    '/dashboard/admin/ai-logs': {
+      id: '/dashboard/admin/ai-logs'
+      path: '/ai-logs'
+      fullPath: '/dashboard/admin/ai-logs'
+      preLoaderRoute: typeof DashboardAdminAiLogsRouteImport
+      parentRoute: typeof DashboardAdminRoute
+    }
+    '/dashboard/admin/analytics': {
+      id: '/dashboard/admin/analytics'
+      path: '/analytics'
+      fullPath: '/dashboard/admin/analytics'
+      preLoaderRoute: typeof DashboardAdminAnalyticsRouteImport
+      parentRoute: typeof DashboardAdminRoute
+    }
+    '/dashboard/admin/content': {
+      id: '/dashboard/admin/content'
+      path: '/content'
+      fullPath: '/dashboard/admin/content'
+      preLoaderRoute: typeof DashboardAdminContentRouteImport
+      parentRoute: typeof DashboardAdminRoute
+    }
+    '/dashboard/admin/payments': {
+      id: '/dashboard/admin/payments'
+      path: '/payments'
+      fullPath: '/dashboard/admin/payments'
+      preLoaderRoute: typeof DashboardAdminPaymentsRouteImport
+      parentRoute: typeof DashboardAdminRoute
+    }
+    '/dashboard/admin/sessions': {
+      id: '/dashboard/admin/sessions'
       path: '/sessions'
-      fullPath: '/dashboard/$role/sessions/'
-      preLoaderRoute: typeof DashboardRoleSessionsIndexRouteImport
-      parentRoute: typeof DashboardRoleRoute
+      fullPath: '/dashboard/admin/sessions'
+      preLoaderRoute: typeof DashboardAdminSessionsRouteImport
+      parentRoute: typeof DashboardAdminRoute
     }
-    '/dashboard/$role/inbox/': {
-      id: '/dashboard/$role/inbox/'
-      path: '/inbox'
-      fullPath: '/dashboard/$role/inbox/'
-      preLoaderRoute: typeof DashboardRoleInboxIndexRouteImport
-      parentRoute: typeof DashboardRoleRoute
+    '/dashboard/admin/settings': {
+      id: '/dashboard/admin/settings'
+      path: '/settings'
+      fullPath: '/dashboard/admin/settings'
+      preLoaderRoute: typeof DashboardAdminSettingsRouteImport
+      parentRoute: typeof DashboardAdminRoute
     }
-    '/dashboard/$role/sessions/$id': {
-      id: '/dashboard/$role/sessions/$id'
-      path: '/sessions/$id'
-      fullPath: '/dashboard/$role/sessions/$id'
-      preLoaderRoute: typeof DashboardRoleSessionsIdRouteImport
-      parentRoute: typeof DashboardRoleRoute
+    '/dashboard/admin/users': {
+      id: '/dashboard/admin/users'
+      path: '/users'
+      fullPath: '/dashboard/admin/users'
+      preLoaderRoute: typeof DashboardAdminUsersRouteImport
+      parentRoute: typeof DashboardAdminRoute
     }
-    '/dashboard/$role/inbox/$threadId': {
-      id: '/dashboard/$role/inbox/$threadId'
-      path: '/inbox/$threadId'
-      fullPath: '/dashboard/$role/inbox/$threadId'
-      preLoaderRoute: typeof DashboardRoleInboxThreadIdRouteImport
-      parentRoute: typeof DashboardRoleRoute
-    }
-    '/api/sessions/$id/token': {
-      id: '/api/sessions/$id/token'
-      path: '/api/sessions/$id/token'
-      fullPath: '/api/sessions/$id/token'
-      preLoaderRoute: typeof ApiSessionsIdTokenRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/sessions/$id/end': {
-      id: '/api/sessions/$id/end'
-      path: '/api/sessions/$id/end'
-      fullPath: '/api/sessions/$id/end'
-      preLoaderRoute: typeof ApiSessionsIdEndRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/care/threads/open': {
-      id: '/api/care/threads/open'
-      path: '/api/care/threads/open'
-      fullPath: '/api/care/threads/open'
-      preLoaderRoute: typeof ApiCareThreadsOpenRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/admin/users/status': {
-      id: '/api/admin/users/status'
-      path: '/api/admin/users/status'
-      fullPath: '/api/admin/users/status'
-      preLoaderRoute: typeof ApiAdminUsersStatusRouteImport
+    '/api/admin/instapay/verify': {
+      id: '/api/admin/instapay/verify'
+      path: '/api/admin/instapay/verify'
+      fullPath: '/api/admin/instapay/verify'
+      preLoaderRoute: typeof ApiAdminInstapayVerifyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/admin/payments/refund': {
@@ -1747,12 +1698,61 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiAdminPaymentsRefundRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/admin/instapay/verify': {
-      id: '/api/admin/instapay/verify'
-      path: '/api/admin/instapay/verify'
-      fullPath: '/api/admin/instapay/verify'
-      preLoaderRoute: typeof ApiAdminInstapayVerifyRouteImport
+    '/api/admin/users/status': {
+      id: '/api/admin/users/status'
+      path: '/api/admin/users/status'
+      fullPath: '/api/admin/users/status'
+      preLoaderRoute: typeof ApiAdminUsersStatusRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/api/care/threads/open': {
+      id: '/api/care/threads/open'
+      path: '/api/care/threads/open'
+      fullPath: '/api/care/threads/open'
+      preLoaderRoute: typeof ApiCareThreadsOpenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/sessions/$id/end': {
+      id: '/api/sessions/$id/end'
+      path: '/api/sessions/$id/end'
+      fullPath: '/api/sessions/$id/end'
+      preLoaderRoute: typeof ApiSessionsIdEndRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/sessions/$id/token': {
+      id: '/api/sessions/$id/token'
+      path: '/api/sessions/$id/token'
+      fullPath: '/api/sessions/$id/token'
+      preLoaderRoute: typeof ApiSessionsIdTokenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dashboard/$role/inbox/': {
+      id: '/dashboard/$role/inbox/'
+      path: '/inbox'
+      fullPath: '/dashboard/$role/inbox/'
+      preLoaderRoute: typeof DashboardRoleInboxIndexRouteImport
+      parentRoute: typeof DashboardRoleRoute
+    }
+    '/dashboard/$role/inbox/$threadId': {
+      id: '/dashboard/$role/inbox/$threadId'
+      path: '/inbox/$threadId'
+      fullPath: '/dashboard/$role/inbox/$threadId'
+      preLoaderRoute: typeof DashboardRoleInboxThreadIdRouteImport
+      parentRoute: typeof DashboardRoleRoute
+    }
+    '/dashboard/$role/sessions/': {
+      id: '/dashboard/$role/sessions/'
+      path: '/sessions'
+      fullPath: '/dashboard/$role/sessions/'
+      preLoaderRoute: typeof DashboardRoleSessionsIndexRouteImport
+      parentRoute: typeof DashboardRoleRoute
+    }
+    '/dashboard/$role/sessions/$id': {
+      id: '/dashboard/$role/sessions/$id'
+      path: '/sessions/$id'
+      fullPath: '/dashboard/$role/sessions/$id'
+      preLoaderRoute: typeof DashboardRoleSessionsIdRouteImport
+      parentRoute: typeof DashboardRoleRoute
     }
   }
 }
